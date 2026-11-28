@@ -209,6 +209,7 @@ footer p{margin:0}
   <div class="tabrow">
     <div class="tabs" role="tablist" aria-label="Sections of this page">
       <button class="tab" role="tab" id="tab-practice" aria-selected="true" type="button">Practice Test</button>
+      <button class="tab" role="tab" id="tab-retake" aria-selected="false" type="button">Test 1 Retake</button>
       <button class="tab" role="tab" id="tab-tools" aria-selected="false" type="button">Additional Practice Tools</button>
       <button class="tab" role="tab" id="tab-review" aria-selected="false" type="button">My Review</button>
     </div>
@@ -223,6 +224,7 @@ footer p{margin:0}
       <label><input type="checkbox" id="optShufQ"> Shuffle questions</label>
       <label><input type="checkbox" id="optShufA"> Shuffle answers</label>
     </div>
+    <p class="note" id="retakeNote" hidden><b>Test 1: Shadowcasting</b>, rewritten as multiple choice. Each question names the test problem it comes from. Before you answer, write down D<sub>L</sub>, D<sub>B</sub>, D<sub>o</sub>, S<sub>o</sub>, and S<sub>s</sub>, and check that your units match.</p>
     <article class="card" id="qcard" aria-live="polite"></article>
     <div class="nav">
       <button class="btn" id="prevBtn" type="button">← Back</button>
@@ -1011,6 +1013,99 @@ BANK.push({id:"big", name:"BIG Problems", qs:[
  watch:"Track the energy like money: what came in (work), where it went (thermal), and what's left (KE)."}
 ]});
 
+/* Test 1 Retake: Shadowcasting. Shown only in the "Test 1 Retake" tab (retake:true).
+   Notation from the test: Ss shadow size, So object size, DL light to wall, DB light to object (blocker), Do object to wall.
+   Ss = So(DL/DB) = So(1 + Do/DB), and DL = DB + Do. */
+var Ss="S<sub>s<\/sub>", So="S<sub>o<\/sub>", DL="D<sub>L<\/sub>", DB="D<sub>B<\/sub>", Do="D<sub>o<\/sub>";
+var SHADOW_SVG='<svg viewBox="0 0 440 212" style="max-width:440px" role="img" aria-label="Shadowcasting model: light source on the right, object one third of the way to the wall, shadow on the wall three times the object\'s height. D L spans light to wall, D B spans light to object, D o spans object to wall.">'+
+ '<rect x="30" y="16" width="8" height="150" rx="2" fill="var(--lav)"/>'+
+ '<path d="M400 150 L38 60 M400 150 L38 150" stroke="var(--c-f)" stroke-width="1.5" stroke-dasharray="5 4"/>'+
+ '<rect x="38" y="60" width="7" height="90" fill="var(--ink)"/>'+
+ '<rect x="274" y="120" width="10" height="30" rx="2" fill="var(--accent)"/>'+
+ '<circle cx="400" cy="150" r="10" fill="var(--c-f)"/><text x="400" y="135" text-anchor="middle" font-size="13" fill="var(--muted)">light<\/text>'+
+ '<text x="50" y="110" font-size="15" font-weight="600" fill="var(--ink)">S<tspan dy="4" font-size="11">s<\/tspan><\/text>'+
+ '<text x="290" y="140" font-size="15" font-weight="600" fill="var(--accent)">S<tspan dy="4" font-size="11">o<\/tspan><\/text>'+
+ '<path d="M38 8 v8 M38 12 H400 M400 8 v8" stroke="var(--muted)" stroke-width="1.5" fill="none"/>'+
+ '<text x="219" y="34" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">D<tspan dy="4" font-size="11">L<\/tspan><\/text>'+
+ '<path d="M38 172 v8 M38 176 H275 M283 172 v8 M283 176 H400 M400 172 v8" stroke="var(--muted)" stroke-width="1.5" fill="none"/>'+
+ '<text x="158" y="198" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">D<tspan dy="4" font-size="11">o<\/tspan><\/text>'+
+ '<text x="341" y="198" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">D<tspan dy="4" font-size="11">B<\/tspan><\/text>'+
+ '<text x="12" y="210" font-size="12" fill="var(--muted)">wall<\/text><\/svg>';
+
+BANK.push({id:"t1", name:"Test 1 Retake", retake:true, qs:[
+
+{n:1, topic:"Shadow model",
+ stem:"Test 1, #1. The model shows a light, an object, and its shadow on a wall.<br><b>What does "+DB+" measure?<\/b>",
+ svg:SHADOW_SVG,
+ opts:[
+  ["The distance from the light to the wall",0,"That's "+DL+", the whole distance. It's the top bracket in the model."],
+  ["The distance from the light to the object",1,"Correct. "+DB+" is the distance from the light to the <b>b<\/b>locker (the object casting the shadow)."],
+  ["The distance from the object to the wall",0,"That's "+Do+". Together the two pieces make up the whole distance: "+DL+" = "+DB+" + "+Do+"."],
+  ["The height of the shadow",0,"Sizes are S's: "+So+" is the object, "+Ss+" is the shadow. D's are distances."]
+ ],
+ watch:"Label every distance from the light: "+DL+" (light to wall) and "+DB+" (light to blocker). "+Do+" is what's left over."},
+
+{n:2, topic:"Shadow size and distance", ordered:true,
+ stem:"Test 1, #1. An object sits one third of the way from the light to the wall.<br><b>How tall is its shadow compared to the object?<\/b>",
+ opts:[
+  ["⅓ as tall",0,"Shadows on a wall behind the object are always bigger than the object, never smaller. Flip your ratio: "+DL+" ÷ "+DB+"."],
+  ["1.5 times as tall",0,"That's "+DL+" ÷ "+Do+" (3 ÷ 2). The shadow scale uses the distance from the <i>light<\/i> to the object: "+DL+" ÷ "+DB+"."],
+  ["2 times as tall",0,"That's "+Do+" ÷ "+DB+" (2 ÷ 1). Remember the 1 + in "+Ss+" = "+So+"(1 + "+Do+"/"+DB+"): 1 + 2 = 3."],
+  ["3 times as tall",1,"Correct. Call "+DL+" = 3 units; then "+DB+" = 1 unit. "+Ss+" = "+So+"("+DL+"/"+DB+") = "+So+"(3/1), so the shadow is 3 times the object's size. Your drawing should show it that big."]
+ ],
+ watch:"The shadow's scale factor is "+DL+" ÷ "+DB+". Draw the shadow to that scale."},
+
+{n:3, topic:"Shadow size and distance",
+ stem:"Test 1, #2. The object and wall stay where they are.<br><b>If you move the light closer to the object, what happens to the shadow, and why?<\/b>",
+ opts:[
+  ["It gets bigger, because "+DB+" gets smaller, so the scale factor "+DL+"/"+DB+" = 1 + "+Do+"/"+DB+" gets bigger.",1,"Correct. "+Do+" stays the same and "+DB+" shrinks, so "+Do+"/"+DB+" grows. The light rays leaving the edges of the object spread out at a wider angle and land farther apart on the wall."],
+  ["It gets smaller, because the light is closer to the object.",0,"Try it with numbers: "+Do+" = 2 m. With "+DB+" = 2 m the shadow is 1 + 2/2 = 2 times the object. With "+DB+" = 1 m it's 1 + 2/1 = 3 times. Closer light, bigger shadow."],
+  ["It stays the same, because the object didn't change size.",0,"The shadow's size depends on the distances, not just the object. Changing "+DB+" changes the scale factor."],
+  ["It gets bigger, because the light gets brighter.",0,"Brightness doesn't set the shadow's size; geometry does. The answer is bigger, but the reason has to be the distances: "+DB+" shrinks while "+Do+" stays the same."]
+ ],
+ watch:"A 'why' answer needs the variables: say which distance changes and what that does to "+DL+"/"+DB+"."},
+
+{n:4, topic:"Shadow calculations", ordered:true,
+ stem:"Test 1, #3. A notecard 7.5 cm wide casts a shadow on a wall. The light is 125 cm from the wall, and the notecard is 71 cm from the light.<br><b>How wide is the shadow?<\/b> (Rounded to the nearest centimeter.)",
+ opts:[
+  ["4 cm",0,"7.5 × (71 ÷ 125) = 4 cm flips the ratio, which makes the shadow <i>smaller<\/i> than the notecard. A shadow on the wall is always bigger, so use "+DL+" ÷ "+DB+" = 125 ÷ 71."],
+  ["6 cm",0,"7.5 × (54 ÷ 71) = 6 cm uses "+Do+"/"+DB+" without the 1 +. Either use "+Ss+" = "+So+"(1 + "+Do+"/"+DB+") or "+Ss+" = "+So+"("+DL+"/"+DB+")."],
+  ["13 cm",1,"Correct. "+DL+" = 125 cm and "+DB+" = 71 cm (light to notecard). "+Ss+" = "+So+"("+DL+"/"+DB+") = 7.5 cm × (125 ÷ 71) = 7.5 × 1.76 = 13.2 cm ≈ 13 cm."],
+  ["21 cm",0,"7.5 × (1 + 125/71) = 21 cm mixes the two forms of the equation. Use 1 + "+Do+"/"+DB+" or "+DL+"/"+DB+", not 1 + "+DL+"/"+DB+"."]
+ ],
+ watch:"Sanity check: the shadow should be bigger than the object. Here 13 cm > 7.5 cm."},
+
+{n:5, topic:"Shadow calculations", ordered:true,
+ stem:"Test 1, #4. For a shadow puppet show, the light is 120 ft from the screen. You want 7 ft tall shadows, and your hands are 14 inches tall.<br><b>How far from the light do your hands need to be?<\/b> (Rounded to the nearest foot.)",
+ opts:[
+  ["20 ft",1,"Correct. Convert first: 14 in ÷ 12 = 1.17 ft. Then 7 = 1.17(120/"+DB+"), so "+DB+" = 1.17 × 120 ÷ 7 = 20 ft from the light."],
+  ["100 ft",0,"That's "+Do+", your distance from the <i>screen<\/i> (120 − 20). The question asks how far you are from the light, "+DB+"."],
+  ["240 ft",0,"14 × 120 ÷ 7 = 240 uses 14 inches as if it were 14 feet. Convert to feet first: 14 in = 1.17 ft. (And 240 ft is farther than the screen, which isn't possible.)"],
+  ["720 ft",0,"7 × 120 ÷ 1.17 = 720 flips the ratio. Rearrange "+Ss+" = "+So+"("+DL+"/"+DB+") to "+DB+" = "+So+DL+" ÷ "+Ss+"."]
+ ],
+ watch:"Check units before you plug in. Every length in the equation has to be in the same unit."},
+
+{n:6, topic:"Shadow calculations", ordered:true,
+ stem:"Test 1, #5. You want a 15 ft shadow of a 5 ft skeleton on your house. The skeleton stands 30 ft from the house.<br><b>How far from the house should you put the light?<\/b>",
+ opts:[
+  ["10 ft",0,"30 ÷ 3 = 10 ft divides the skeleton's distance by the scale factor. Set up 15 = 5(1 + 30/"+DB+") and solve for "+DB+" (15 ft), then add the 30 ft."],
+  ["15 ft",0,"15 ft is "+DB+", the distance from the light to the <i>skeleton<\/i>. The question asks how far the light is from the <i>house<\/i>: "+DL+" = "+DB+" + "+Do+"."],
+  ["45 ft",1,"Correct. 15 = 5(1 + 30/"+DB+"), so 3 = 1 + 30/"+DB+", 2 = 30/"+DB+", and "+DB+" = 15 ft. The light is "+DL+" = 15 + 30 = 45 ft from the house."],
+  ["90 ft",0,"30 × 3 = 90 ft treats the 30 ft as "+DB+". The 30 ft is between the skeleton and the house, so it's "+Do+"."]
+ ],
+ watch:"Answer the question that was asked. Solving for "+DB+" is only part of the way when the question asks for "+DL+"."},
+
+{n:7, topic:"Shadow calculations", ordered:true,
+ stem:"Test 1, #6. Your neighbor casts a 14 ft shadow on his house. His light is 18 ft from the house, and he stands 6 ft in front of the light.<br><b>How tall is your neighbor?<\/b> (Rounded to the nearest tenth of a foot.)",
+ opts:[
+  ["4.7 ft",1,"Correct. "+DL+" = 18 ft and "+DB+" = 6 ft, so the scale factor is 18 ÷ 6 = 3. 14 = "+So+"(3), so "+So+" = 14 ÷ 3 = 4.7 ft."],
+  ["7.0 ft",0,"14 ÷ 2 = 7.0 uses "+Do+"/"+DB+" = 12/6 = 2 and leaves out the 1 +. The scale factor is 1 + 2 = 3."],
+  ["9.3 ft",0,"14 × 12 ÷ 18 = 9.3 uses "+Do+"/"+DL+". The scale factor is "+DL+"/"+DB+" = 18/6 = 3."],
+  ["42.0 ft",0,"14 × 3 = 42 multiplies instead of dividing. The neighbor is the object, and the object is smaller than its shadow: "+So+" = "+Ss+" ÷ 3."]
+ ],
+ watch:"When the unknown is the object, divide the shadow by the scale factor."}
+]});
+
 /* Flashcard decks, sorting drills, and the topic -> "Where to review this" map. */
 
 var U3="Unit 3 Newton's Laws Practice Test";
@@ -1047,7 +1142,10 @@ var REVIEW = {
   "Power": "Final review list, Power = work ÷ time interval",
   "Forces + kinematics": "Final review list, Solve problems: Newton's Laws, kinematics, and friction. "+U3+": BIG Problems",
   "Energy + projectiles": "Final review list, Energy and Projectiles (horizontally launched)",
-  "Energy + power": "Final review list, Energy: work, power, and thermal energy"
+  "Energy + power": "Final review list, Energy: work, power, and thermal energy",
+  "Shadow model": "Test 1 (Shadowcasting), #1. Compare your drawing's labels to the model: "+DL+" light to wall, "+DB+" light to object, "+Do+" object to wall",
+  "Shadow size and distance": "Test 1 (Shadowcasting), #1 and #2. "+Ss+" = "+So+"("+DL+"/"+DB+") = "+So+"(1 + "+Do+"/"+DB+")",
+  "Shadow calculations": "Test 1 (Shadowcasting), #3 to #6. Write down "+DL+", "+DB+", "+Do+", "+So+", and "+Ss+" before you plug in, and convert units first"
 };
 
 var DECKS = [
@@ -1099,7 +1197,10 @@ var DECKS = [
   ["Gravitational potential energy","GPE = <i>mg<\/i>Δh"],
   ["Speed from a drop (no energy lost)","<i>v<\/i> = √(2<i>g<\/i>Δh)"],
   ["Work","<i>W<\/i> = change in the system's energy"],
-  ["Power","<i>P<\/i> = <i>W<\/i> ÷ Δt"]
+  ["Power","<i>P<\/i> = <i>W<\/i> ÷ Δt"],
+  ["Shadow size (Test 1)",Ss+" = "+So+"("+DL+"/"+DB+")"],
+  ["Shadow size, other form (Test 1)",Ss+" = "+So+"(1 + "+Do+"/"+DB+")"],
+  ["Shadowcasting distances (Test 1)",DL+" = "+DB+" + "+Do+". "+DL+": light to wall. "+DB+": light to object. "+Do+": object to wall."]
  ]}
 ];
 
@@ -1264,7 +1365,7 @@ function graph(spec,compact){
   var desc=series.map(function(sr){ return (sr.lab?sr.lab+": ":"")+(sr.pts?sr.pts.map(function(q){return "("+gnum(q[0])+" s, "+gnum(q[1])+")";}).join(" to "):"a curve"); }).join("; ");
   return '<svg class="'+(compact?'gr-c':'gr')+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(name+(spec.nums===false?" (sketch)":": "+desc))+'">'+s+'</svg>';
 }
-function qFig(q){ return q.fig ? '<div class="fig">'+fbd(q.fig)+'</div>' : (q.gr ? '<div class="fig">'+graph(q.gr)+'</div>' : ''); }
+function qFig(q){ if(q.svg) return '<div class="fig">'+q.svg+'</div>'; return q.fig ? '<div class="fig">'+fbd(q.fig)+'</div>' : (q.gr ? '<div class="fig">'+graph(q.gr)+'</div>' : ''); }
 function optHTML(o){ if(o && typeof o==="object" && o.fig) return fbd(o.fig,true); if(o && typeof o==="object" && o.gr) return graph(o.gr,true); return o; }
 /* Draw every diagram choice on the same scale, so arrow lengths compare fairly. */
 function sharedFigs(opts){
@@ -1303,15 +1404,20 @@ function renderStats(){
 
 /* ---------- Tabs ---------- */
 var TAB="practice";
-["practice","tools","review"].forEach(function(t){
+var RETAKE=false;
+["practice","retake","tools","review"].forEach(function(t){
   $("tab-"+t).onclick=function(){ showTab(t); };
 });
 function showTab(t){
   TAB=t;
-  ["practice","tools","review"].forEach(function(x){ $("tab-"+x).setAttribute("aria-selected",String(x===t)); $("panel-"+x).hidden=x!==t; });
+  var wasRetake=RETAKE; RETAKE=(t==="retake"); var panel=RETAKE?"practice":t;
+  ["practice","retake","tools","review"].forEach(function(x){ $("tab-"+x).setAttribute("aria-selected",String(x===t)); });
+  ["practice","tools","review"].forEach(function(x){ $("panel-"+x).hidden=x!==panel; });
+  $("filterChips").hidden=RETAKE; $("retakeNote").hidden=!RETAKE;
+  if(RETAKE!==wasRetake && (t==="practice"||t==="retake")){ FILTER=RETAKE?"t1":"mixed"; buildOrder(true); renderQuestion(); }
   if(t==="tools") renderTools();
   if(t==="review") renderReview();
-  if(t==="practice"){ renderChips(); }
+  if(t==="practice"||t==="retake"){ renderChips(); }
 }
 
 /* ---------- Reset (two-step, no confirm()) ---------- */
@@ -1326,13 +1432,13 @@ $("resetBtn").onclick=function(){
   clearTimeout(armT); b.classList.remove("armed"); b.textContent="Progress cleared";
   S.ans={}; S.flags={}; save();
   setTimeout(function(){ b.textContent="Reset progress"; },1800);
-  FILTER="mixed"; buildOrder(true); renderAll();
+  FILTER=RETAKE?"t1":"mixed"; buildOrder(true); renderAll();
 };
 
 /* ---------- Practice ---------- */
 var FILTER="mixed", ORDER=[], POS=0, CUR=null;
 function inFilter(q){
-  if(FILTER==="mixed") return true;
+  if(FILTER==="mixed") return !q.sec.retake;
   if(FILTER==="missed") return isMissed(q);
   if(FILTER==="flagged") return !!S.flags[q.id];
   return q.sec.id===FILTER;
@@ -1348,7 +1454,7 @@ function buildOrder(resetPos){
 }
 function renderChips(){
   var c=$("filterChips"), html="";
-  var items=[["mixed","Mixed"]].concat(BANK.map(function(s){return [s.id,s.name];}));
+  var items=[["mixed","Mixed"]].concat(BANK.filter(function(s){return !s.retake;}).map(function(s){return [s.id,s.name];}));
   items.push(["missed","Missed only ("+count(isMissed)+")"]);
   items.push(["flagged","Flagged ("+Object.keys(S.flags).length+")"]);
   items.forEach(function(it){
