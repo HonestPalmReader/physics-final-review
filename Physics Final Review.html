@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Physics Final Review</title>
+<meta name="description" content="Fall 2026 physics final review: motion graphs, kinematics, projectiles, forces and Newton's laws, and energy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234b1369'/%3E%3Crect x='22' y='22' width='20' height='20' rx='2' fill='%23fff'/%3E%3Cpath d='M42 32h14M50 26l6 6-6 6' stroke='%23ffb74d' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 42v14M26 50l6 6 6-6' stroke='%23ff7aae' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=Albert+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: one centered column. Stat rail, tab row, then the active panel.
+   Same look as the Unit 3 Newton's Laws Practice Test, extended with drawn motion graphs.
+   Colors and fonts come from the Unit 3: Newton's Laws slide theme (light lavender ground, near-black text,
+   deep purple ACCENT1 #4B1369, purple #8752B8, lavender #D6C2F5; Alexandria titles, Albert Sans body).
+   Single light look on purpose, to match the slides. Force colors match the FBD Practicer. */
+:root{
+  --bg:#fdf6ff; --blob:#ecdffb; --surface:#ffffff; --ink:#15110e; --muted:#5e5066; --line:#e6d8f7;
+  --accent:#4b1369; --accent-ink:#ffffff; --accent2:#8752b8; --soft:#f4ecfd; --lav:#d6c2f5;
+  --ok:#0f7a5a; --ok-bg:#e6f7f0; --bad:#a3283c; --bad-bg:#fdeaee; --flag:#a65e00; --flag-bg:#fff3e0;
+  --obj:#ffffff; --vcol:#2e7d32;
+  --c-g:#c2185b; --c-N:#4b1369; --c-f:#a85d00; --c-app:#1565c0; --c-T:#2e7d32; --c-air:#00838f; --c-net:#15110e;
+  --font:"Albert Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --display:"Alexandria","Albert Sans","Segoe UI",system-ui,sans-serif;
+  --r:13px; --shadow:0 1px 2px rgba(75,19,105,.06),0 6px 20px rgba(75,19,105,.08);
+  color-scheme:light;
+}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;
+  background-image:radial-gradient(40rem 26rem at 108% -8%, var(--blob), transparent 70%),radial-gradient(30rem 22rem at -10% 110%, var(--blob), transparent 70%);
+  background-attachment:fixed}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+sub,sup{font-size:.68em;line-height:0}
+.wrap{max-width:900px;margin:0 auto;padding-block:20px 28px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:flex;flex-direction:column;gap:16px}
+
+/* Header */
+.eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent2);font-weight:600}
+h1{margin:2px 0 4px;font-family:var(--display);color:var(--accent);font-size:clamp(1.6rem,4vw,2.3rem);font-weight:600;letter-spacing:-.01em;line-height:1.15;text-wrap:balance}
+.intro{margin:0;color:var(--muted);font-size:.95rem;max-width:62ch}
+
+/* Stat rail */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat b{font-family:var(--display);color:var(--accent);font-size:1.55rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:.8rem;color:var(--muted)}
+
+/* Tabs + chips */
+.tabrow{display:flex;align-items:center;gap:8px}
+.tabs,.chips,.subtabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab,.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:500;min-height:44px;white-space:nowrap}
+.tab[aria-selected="true"],.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip{padding:6px 14px;font-size:.92rem}
+.chip:disabled{opacity:.45;cursor:default}
+.tab:not([aria-selected="true"]):hover,.chip:not([aria-pressed="true"]):not(:disabled):hover{background:var(--soft)}
+.reset{margin-left:auto;border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:6px 12px;cursor:pointer;font-size:.85rem;color:var(--muted);min-height:44px;white-space:nowrap}
+.reset.armed{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.92rem;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px}
+.toggles input{width:20px;height:20px;accent-color:var(--accent)}
+.panel{display:flex;flex-direction:column;gap:12px}
+.note{font-size:.85rem;color:var(--muted);margin:0}
+
+/* Question card */
+.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:14px;min-width:0;scroll-margin-top:12px}
+.qtop{display:flex;align-items:flex-start;gap:10px}
+.meta{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:500;flex:1;min-width:0}
+.flag{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;cursor:pointer;font-size:.85rem;min-height:44px;color:var(--muted);white-space:nowrap}
+.flag[aria-pressed="true"]{border-color:var(--flag);color:var(--flag);background:var(--flag-bg)}
+.bar{height:6px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent2);border-radius:99px;transition:width .25s}
+.stem{font-size:1.12rem;line-height:1.5;margin:0}
+.stem b{font-weight:600}
+.last{font-size:.82rem;color:var(--muted);margin:-6px 0 0}
+.fig{display:flex;justify-content:center;background:var(--soft);border-radius:12px;padding:10px;overflow-x:auto}
+.fig svg{width:100%;max-width:340px;height:auto;display:block}
+svg text{font-family:var(--font)}
+.fbd-box{fill:var(--obj);stroke:var(--accent);stroke-width:3}
+.fbd-txt{fill:var(--ink);font-size:13px;font-weight:600;text-anchor:middle}
+.fbd-lab{font-weight:600}
+.gr-grid{stroke:var(--line);stroke-width:1}
+.gr-axis{stroke:var(--ink);stroke-width:1.6}
+.gr-num{fill:var(--muted);font-size:11px}
+.gr-title{fill:var(--muted);font-size:12px;font-weight:600}
+.gr-c .gr-title{font-size:15px;font-style:italic}
+.figs2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+.part{display:flex;flex-direction:column;gap:10px;border-top:1.5px dashed var(--line);padding-top:12px}
+.part:first-of-type{border-top:none;padding-top:0}
+.plab{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2)}
+.ask{margin:0;font-size:1.04rem}
+.opts{display:grid;gap:8px}
+.opts.figs{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.opts.figs .orow{flex-direction:column;align-items:stretch;gap:4px}
+.opts.figs .why{padding-left:0}
+.opts.figs .whybtn{margin-left:0;align-self:center}
+.opt{display:flex;flex-direction:column;gap:6px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:11px;padding:10px 14px;min-height:48px;width:100%}
+button.opt{cursor:pointer}
+button.opt:hover{background:var(--soft)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.orow{display:flex;gap:10px;align-items:flex-start}
+.ltr{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--lav);color:var(--accent);font-weight:600;font-size:.85rem}
+.otext{flex:1;min-width:0;padding-top:1px}
+.otext svg{width:100%;max-width:200px;max-height:210px;height:auto;display:block;margin:0 auto}
+.opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.correct .ltr{background:var(--ok);color:var(--surface)}
+.opt.wrong .ltr{background:var(--bad);color:var(--surface)}
+.why{font-size:.92rem;line-height:1.45;padding-left:36px}
+.why b{font-weight:600}
+.whybtn{align-self:flex-start;margin-left:36px;border:none;background:transparent;color:var(--accent);cursor:pointer;font-size:.85rem;padding:4px 0;text-decoration:underline;min-height:32px}
+.tag{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.correct .tag{color:var(--ok)} .wrong .tag{color:var(--bad)}
+.numrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.numrow input{width:10rem;max-width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);font-size:1.05rem;min-height:48px;font-variant-numeric:tabular-nums}
+.numrow input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--soft)}
+.unit{color:var(--muted);font-weight:500}
+.check{border:none;border-radius:11px;padding:10px 20px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;min-height:48px;align-self:flex-start}
+.check:disabled{opacity:.4;cursor:default}
+.msg{font-size:.88rem;color:var(--bad);margin:0}
+.banner{border-radius:11px;padding:10px 14px;font-weight:600}
+.banner.ok{background:var(--ok-bg);color:var(--ok)} .banner.bad{background:var(--bad-bg);color:var(--bad)}
+.banner span{font-weight:400;color:var(--ink);margin-left:6px}
+.trap{background:var(--bad-bg);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.work{background:var(--soft);border-radius:11px;padding:10px 14px}
+.work h4,.watch h4{margin:0 0 4px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.work ol{margin:0;padding-left:1.3em;display:grid;gap:3px;font-size:.95rem;font-variant-numeric:tabular-nums}
+.work li:last-child{font-weight:600}
+.watch{border:1.5px solid var(--lav);border-radius:11px;padding:10px 14px;font-size:.93rem}
+.src{font-size:.88rem;color:var(--muted);margin:0}
+.src b{color:var(--ink);font-weight:600}
+.nav{display:flex;gap:10px;justify-content:space-between}
+.btn{border:1.5px solid var(--line);background:var(--surface);border-radius:11px;padding:10px 18px;cursor:pointer;font-weight:600;min-height:48px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.empty{text-align:center;color:var(--muted);display:flex;flex-direction:column;gap:12px;align-items:center;padding:28px 16px}
+.empty p{margin:0;max-width:46ch}
+
+/* Tools */
+.flash{min-height:220px;display:grid;place-items:center;text-align:center;cursor:pointer;border:1.5px dashed var(--lav);border-radius:var(--r);padding:24px;background:var(--surface);width:100%}
+.flash .front{font-family:var(--display);color:var(--accent);font-size:1.35rem;font-weight:600}
+.flash .back{font-size:1.08rem;max-width:52ch}
+.flash .hint{display:block;margin-top:10px;font-size:.82rem;color:var(--muted);font-weight:400}
+.count{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.toolnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.autopsy .wrongopt{border:1.5px solid var(--bad);background:var(--bad-bg);border-radius:11px;padding:10px 14px}
+.autopsy .wrongopt svg{max-width:200px;width:100%;height:auto;display:block}
+.small{font-size:.9rem;color:var(--muted)}
+.lawbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lawbtns.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Review */
+.rlist{display:flex;flex-direction:column;gap:12px}
+.ritem{gap:10px}
+.rpart{display:grid;gap:6px;font-size:.95rem}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.bad{background:var(--bad-bg);color:var(--bad)} .pill.fl{background:var(--flag-bg);color:var(--flag)}
+.rchoice{border-radius:10px;padding:8px 12px}
+.rchoice.c{background:var(--ok-bg)} .rchoice.w{background:var(--bad-bg)}
+.rchoice svg{max-width:180px;width:100%;height:auto;display:block}
+
+footer{font-size:.78rem;color:var(--muted);text-align:center;display:grid;gap:2px;padding-top:8px}
+footer p{margin:0}
+
+@media (max-width:620px){
+  .stats{grid-template-columns:1fr 1fr;gap:8px}
+  .stat{padding:6px 12px}
+  .stat b{font-size:1.15rem}
+  .stat span{font-size:.74rem}
+  .tabs,.chips,.subtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .tabs::-webkit-scrollbar,.chips::-webkit-scrollbar,.subtabs::-webkit-scrollbar{display:none}
+  .tabrow .tabs{flex:1 1 auto;min-width:0}
+  .reset{flex:none;padding:6px 10px;font-size:.8rem}
+  .intro{font-size:.86rem;line-height:1.45}
+  .toggles{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px 14px}
+  .toggles::-webkit-scrollbar{display:none}
+  .toggles label{white-space:nowrap}
+  .opts.figs{grid-template-columns:1fr 1fr}
+  .otext svg{max-height:150px}
+  .stem{font-size:1.04rem}
+  .why{padding-left:0}
+  .whybtn{margin-left:0}
+  .lawbtns{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){ .bar i{transition:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Fall 2026 · Cumulative Final</div>
+    <h1>Physics Final Review</h1>
+    <p class="intro">Covers the whole final review list: kinematics and motion graphs, projectiles, forces and Newton's laws, and energy. The final is all multiple choice, so most questions here are too. <b>Answer first, then check.</b> Every answer explains why it is right or wrong. When you miss one, figure out what you were thinking before you move on. Your progress is saved in this browser only: it doesn't sync to other devices, and your teacher can't see it.</p>
+  </header>
+
+  <section class="stats" aria-label="Your progress">
+    <div class="stat"><b id="stSeen">0 / 0</b><span>Questions seen</span></div>
+    <div class="stat"><b id="stAcc">–</b><span>Accuracy</span></div>
+    <div class="stat"><b id="stMiss">0</b><span>In your missed pile</span></div>
+    <div class="stat"><b id="stFlag">0</b><span>Flagged for review</span></div>
+  </section>
+
+  <div class="tabrow">
+    <div class="tabs" role="tablist" aria-label="Sections of this page">
+      <button class="tab" role="tab" id="tab-practice" aria-selected="true" type="button">Practice Test</button>
+      <button class="tab" role="tab" id="tab-tools" aria-selected="false" type="button">Additional Practice Tools</button>
+      <button class="tab" role="tab" id="tab-review" aria-selected="false" type="button">My Review</button>
+    </div>
+    <button class="reset" id="resetBtn" type="button">Reset progress</button>
+  </div>
+
+  <!-- Practice -->
+  <section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="tab-practice">
+    <div class="chips" id="filterChips" aria-label="Choose questions"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="optUnseen" checked> Unseen first</label>
+      <label><input type="checkbox" id="optShufQ"> Shuffle questions</label>
+      <label><input type="checkbox" id="optShufA"> Shuffle answers</label>
+    </div>
+    <article class="card" id="qcard" aria-live="polite"></article>
+    <div class="nav">
+      <button class="btn" id="prevBtn" type="button">← Back</button>
+      <button class="btn pri" id="nextBtn" type="button">Next →</button>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section class="panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+    <div class="subtabs chips" id="toolTabs"></div>
+    <div id="toolBody" class="panel"></div>
+  </section>
+
+  <!-- Review -->
+  <section class="panel" id="panel-review" role="tabpanel" aria-labelledby="tab-review" hidden>
+    <div class="chips" id="reviewChips"></div>
+    <div class="rlist" id="reviewList"></div>
+  </section>
+
+  <footer>
+    <p>Created using Claude, 2026. Built in the format of the Unit 3 Newton's Laws Practice Test.</p>
+    <p>Anthropic. (2026). <i>Claude</i> [large language model]. https://claude.ai</p>
+  </footer>
+  <div id="spacer" aria-hidden="true"></div>
+</div>
+
+<script>
+/* Shared notation for every question file. Loaded first. */
+var Fn="F<sub>net<\/sub>", Fg="F<sub>g<\/sub>", FN="F<sub>N<\/sub>", Ff="F<sub>f<\/sub>", Fa="F<sub>app<\/sub>",
+    FT="F<sub>T<\/sub>", Fair="F<sub>air<\/sub>", Fk="F<sub>k<\/sub>", muk="μ<sub>k<\/sub>",
+    vi="v<sub>i<\/sub>", vf="v<sub>f<\/sub>", vx="v<sub>x<\/sub>", vy="v<sub>y<\/sub>", MS2="m/s<sup>2<\/sup>", sq="<sup>2<\/sup>",
+    KE="KE", GPE="GPE", Dh="Δh", Dt="Δt", Dv="Δv";
+var BANK = [];
+
+/* Section 1: Motion Graphs
+   gr: {y:"x"|"v"|"a", t:max time, lo/hi: y range, gx/gy: grid steps, nums:false for a sketch with no numbers,
+        pts:[[t,y],...] straight segments, or poly:[[t0,t1,c0,c1,c2]] curve y = c0 + c1(t-t0) + c2(t-t0)^2,
+        lines:[{pts|poly, lab}] for more than one object}
+   An option can be a graph: [{gr:{...}}, credited, why] */
+BANK.push({id:"graphs", name:"Motion Graphs", qs:[
+
+{n:1, topic:"Position vs. time",
+ stem:"The position vs. time graph shows a cart rolling along a track.<br><b>What is the cart's velocity?<\/b>",
+ gr:{y:"x", t:5, lo:0, hi:14, gx:1, gy:2, pts:[[0,2],[5,12]]},
+ opts:[
+  ["12 m/s",0,"12 m is where the cart <i>ends up<\/i>, read straight off the graph. Velocity is the <b>slope<\/b>: change in position ÷ change in time."],
+  ["2.4 m/s",0,"This divides the final position by the time (12 ÷ 5). The cart started at 2 m, not 0 m, so the change in position is only 10 m."],
+  ["2 m/s",1,"Correct. The slope of a position vs. time graph is velocity: (12 m − 2 m) ÷ (5 s − 0 s) = 10 m ÷ 5 s = 2 m/s."],
+  ["10 m/s",0,"10 m is the change in position. You still have to divide by the 5 s it took."],
+  ["0.5 m/s",0,"This flips the slope (5 ÷ 10). Slope is rise over run: position change ÷ time change."]
+ ],
+ watch:"Reading a value off the graph when the question asks for a slope."},
+
+{n:2, topic:"Position vs. time",
+ stem:"<b>What is the object doing during the 8 seconds shown?<\/b>",
+ gr:{y:"x", t:8, lo:0, hi:8, gx:1, gy:2, pts:[[0,6],[8,6]]},
+ opts:[
+  ["Moving at a constant velocity of 6 m/s",0,"6 m is a <i>position<\/i>, not a speed. The line is flat, so the slope (the velocity) is 0 m/s."],
+  ["Sitting still, 6 m from the starting point",1,"Correct. A flat line on a position vs. time graph means the position is not changing. Slope = 0, so velocity = 0 m/s."],
+  ["Moving 6 m every second",0,"Then the position would climb by 6 m each second and the line would slope upward. This line is flat."],
+  ["Accelerating at a constant rate",0,"Constant acceleration makes a curved position graph. A flat line means no motion at all."]
+ ],
+ watch:"On a position graph, a flat line means stopped. On a velocity graph, a flat line means constant velocity. Check the axis label first."},
+
+{n:3, topic:"Graph misconceptions",
+ stem:"The graph shows a student's position along a straight hallway.<br><b>What is the student doing from 8 s to 10 s?<\/b>",
+ gr:{y:"x", t:10, lo:0, hi:10, gx:1, gy:2, pts:[[0,0],[4,8],[8,8],[10,0]]},
+ opts:[
+  ["Walking downhill",0,"A position graph is not a picture of the path. The hallway is flat. A line sloping down means the position is <i>decreasing<\/i>."],
+  ["Slowing down to a stop",0,"A straight line has a constant slope, so the velocity is constant. Slowing down would make the line curve and flatten out."],
+  ["Walking back toward the start at a constant 4 m/s",1,"Correct. The slope is (0 m − 8 m) ÷ (10 s − 8 s) = −4 m/s. The negative sign means she moves in the negative direction, back toward 0 m, at a steady 4 m/s."],
+  ["Speeding up in the negative direction",0,"Speeding up would make the line curve and get steeper. A straight line means constant velocity."]
+ ],
+ watch:"Treating the graph as a map of the motion. The shape shows how position changes with time, not hills or turns."},
+
+{n:4, topic:"Position vs. time",
+ stem:"The curve shows a car pulling away from a stop sign.<br><b>What does the shape of this position vs. time graph tell you?<\/b>",
+ gr:{y:"x", t:5, lo:0, hi:10, gx:1, gy:2, poly:[[0,5,0,0,0.4]]},
+ opts:[
+  ["The car is moving at a constant velocity.",0,"Constant velocity makes a straight line. This curve gets steeper, so the velocity is changing."],
+  ["The car is speeding up.",1,"Correct. The slope of a position graph is velocity. The curve gets steeper as time goes on, so the velocity keeps growing."],
+  ["The car is slowing down.",0,"Slowing down would make the curve get <i>flatter<\/i> over time. This one gets steeper."],
+  ["The car's acceleration is increasing.",0,"A curve that bends like this is what <i>constant<\/i> acceleration looks like on a position graph. The bending shows the velocity changing, not the acceleration."]
+ ],
+ watch:"Steeper slope = faster. A curve on a position graph means the velocity is changing."},
+
+{n:5, topic:"Velocity vs. time",
+ stem:"The velocity vs. time graph shows a bike speeding up.<br><b>What is its acceleration?<\/b> Round to the nearest tenth.",
+ gr:{y:"v", t:6, lo:0, hi:18, gx:1, gy:2, pts:[[0,4],[6,16]]},
+ num:{ans:2.0, tol:0.05, unit:MS2, show:"2.0 "+MS2},
+ traps:[[2.67,0.02,"You divided the final velocity by the time (16 ÷ 6). The bike started at 4 m/s, so the change in velocity is 12 m/s."],[12,0.05,"12 m/s is the change in velocity. Divide by the 6 s it took."],[0.5,0.02,"You flipped the slope. Acceleration = change in velocity ÷ change in time = 12 ÷ 6."],[60,0.5,"60 m is the area under the line (the displacement). Acceleration is the slope, not the area."]],
+ work:["Slope of a velocity vs. time graph = acceleration","<i>a<\/i> = (16 m/s − 4 m/s) ÷ (6 s − 0 s)","<i>a<\/i> = 12 m/s ÷ 6 s = 2.0 "+MS2],
+ watch:"Slope gives acceleration. Area gives displacement. Don't mix them up."},
+
+{n:6, topic:"Velocity vs. time", ordered:true,
+ stem:"A scooter speeds up, then cruises.<br><b>How far does it travel in the first 10 s?<\/b>",
+ gr:{y:"v", t:10, lo:0, hi:14, gx:1, gy:2, pts:[[0,0],[4,12],[10,12]]},
+ opts:[
+  ["less than 50 m",0,"This is too small. You may have found only the triangle (½ × 4 s × 12 m/s = 24 m) and skipped the cruising part."],
+  ["between 50 and 80 m",0,"The cruising rectangle alone is 6 s × 12 m/s = 72 m. You also need the triangle from 0 to 4 s."],
+  ["between 80 and 110 m",1,"Correct. Area under the velocity graph = displacement. Triangle: ½ × 4 s × 12 m/s = 24 m. Rectangle: 6 s × 12 m/s = 72 m. Total: 96 m."],
+  ["between 110 and 130 m",0,"12 m/s × 10 s = 120 m treats the scooter as if it went 12 m/s the whole time. For the first 4 s it was slower, so use a triangle for that part."],
+  ["more than 130 m",0,"Too big. Split the area into a triangle (24 m) and a rectangle (72 m)."]
+ ],
+ watch:"Breaking the area into simple shapes. Triangles get the ½."},
+
+{n:7, topic:"Graph misconceptions",
+ stem:"<b>Which describes the motion shown on this velocity vs. time graph?<\/b>",
+ gr:{y:"v", t:5, lo:0, hi:12, gx:1, gy:2, pts:[[0,10],[5,0]]},
+ opts:[
+  ["Moving backward",0,"The line slopes down, but the velocity values are all positive (above zero). It's moving forward the whole time. Backward would mean velocity <i>below<\/i> the time axis."],
+  ["Moving forward and slowing down to a stop",1,"Correct. The velocity is positive (forward) but shrinking from 10 m/s to 0 m/s. The slope is −2 "+MS2+": negative acceleration while moving forward means slowing down."],
+  ["At rest",0,"At rest would be a flat line <i>on<\/i> the time axis (v = 0). Here the velocity starts at 10 m/s."],
+  ["Speeding up in the negative direction",0,"That would need velocity values below zero that grow in size. These values are positive and shrinking toward zero."]
+ ],
+ watch:"A line sloping down on a velocity graph does not mean moving backward. Check whether the values are above or below zero."},
+
+{n:8, topic:"Velocity vs. time",
+ stem:"A cart rolls up a ramp, stops, and rolls back down.<br><b>What is its displacement from 0 s to 6 s?<\/b>",
+ gr:{y:"v", t:6, lo:-8, hi:8, gx:1, gy:2, pts:[[0,6],[6,-6]]},
+ opts:[
+  ["0 m",1,"Correct. Area above the axis: ½ × 3 s × 6 m/s = +9 m (up the ramp). Area below: ½ × 3 s × (−6 m/s) = −9 m (back down). Displacement = 9 m − 9 m = 0 m. It ended where it started."],
+  ["18 m",0,"18 m is the total <i>distance<\/i> (9 m up + 9 m down). Displacement subtracts area below the axis because that motion is in the negative direction."],
+  ["36 m",0,"This multiplies 6 m/s × 6 s, as if the cart went 6 m/s the whole time. The areas here are triangles, and the one below the axis counts as negative."],
+  ["−6 m",0,"−6 m/s is the final velocity, read off the graph. Displacement comes from the area, not a single value."]
+ ],
+ watch:"Area below the time axis counts as negative displacement but still adds to total distance."},
+
+{n:9, topic:"Acceleration vs. time",
+ stem:"A toy rocket car is already moving at 2 m/s when its motor turns on. The graph shows its acceleration.<br><b>What is its velocity at 4 s?<\/b>",
+ gr:{y:"a", t:4, lo:0, hi:4, gx:1, gy:1, pts:[[0,3],[4,3]]},
+ opts:[
+  ["3 m/s",0,"3 "+MS2+" is the acceleration, read off the graph. The area under an acceleration graph gives the change in velocity."],
+  ["12 m/s",0,"12 m/s is the <i>change<\/i> in velocity (3 "+MS2+" × 4 s). The car was already going 2 m/s, so add that on."],
+  ["14 m/s",1,"Correct. Area under the acceleration graph = change in velocity: 3 "+MS2+" × 4 s = 12 m/s. Add the starting 2 m/s: 2 + 12 = 14 m/s."],
+  ["0.75 m/s",0,"This divides 3 by 4. The area of a rectangle is height <i>times<\/i> width."]
+ ],
+ watch:"Area under an acceleration graph is the change in velocity, not the final velocity."},
+
+{n:10, topic:"Comparing graphs",
+ stem:"An object moves in the positive direction and speeds up at a constant rate.<br><b>Which velocity vs. time graph matches?<\/b>",
+ opts:[
+  [{gr:{y:"v", t:4, lo:0, hi:4, nums:false, pts:[[0,3],[4,3]]}},0,"A flat velocity line means constant velocity. There is no speeding up."],
+  [{gr:{y:"v", t:4, lo:0, hi:4, nums:false, pts:[[0,0.4],[4,3.6]]}},1,"Correct. Velocity is positive and climbs in a straight line. A constant slope means constant acceleration."],
+  [{gr:{y:"v", t:4, lo:0, hi:4, nums:false, pts:[[0,3.6],[4,0.4]]}},0,"The velocity is shrinking toward zero, so this object is slowing down."],
+  [{gr:{y:"v", t:4, lo:0, hi:4, nums:false, poly:[[0,4,0.2,0,0.21]]}},0,"This velocity curve gets steeper, so its acceleration is growing. Constant acceleration is a straight line on a velocity graph."]
+ ],
+ watch:"Constant acceleration = straight sloped line on a velocity graph, curved line on a position graph."},
+
+{n:11, topic:"Comparing graphs",
+ stem:"An object's position vs. time graph is shown.<br><b>Which acceleration vs. time graph matches it?<\/b>",
+ gr:{y:"x", t:6, lo:0, hi:12, gx:1, gy:2, pts:[[0,0],[6,12]]},
+ opts:[
+  [{gr:{y:"a", t:4, lo:-2, hi:2, nums:false, pts:[[0,1.3],[4,1.3]]}},0,"This shows a constant positive acceleration. The position graph is a straight line, so the velocity is constant and nothing is speeding up."],
+  [{gr:{y:"a", t:4, lo:-2, hi:2, nums:false, pts:[[0,0],[4,0]]}},1,"Correct. A straight position line has a constant slope, so the velocity never changes (2 m/s). No change in velocity means a = 0 the whole time."],
+  [{gr:{y:"a", t:4, lo:-2, hi:2, nums:false, pts:[[0,0],[4,1.7]]}},0,"This copies the <i>shape<\/i> of the position graph. Each graph shows a different quantity; translate it step by step: position → velocity (slope) → acceleration (slope)."],
+  [{gr:{y:"a", t:4, lo:-2, hi:2, nums:false, pts:[[0,-1.3],[4,-1.3]]}},0,"Negative acceleration would mean the velocity is changing. A straight position line means it isn't."]
+ ],
+ watch:"Don't copy a graph's shape onto a different kind of graph. Ask what the slope tells you."},
+
+{n:12, topic:"Comparing graphs",
+ stem:"An object's velocity vs. time graph is shown.<br><b>Which position vs. time graph matches it?<\/b>",
+ gr:{y:"v", t:6, lo:-4, hi:4, gx:1, gy:1, pts:[[0,-3],[6,-3]]},
+ opts:[
+  [{gr:{y:"x", t:4, lo:-4, hi:4, nums:false, pts:[[0,-2.6],[4,-2.6]]}},0,"This copies the shape of the velocity graph. A flat position line means the object is at rest, but this object moves at −3 m/s."],
+  [{gr:{y:"x", t:4, lo:-4, hi:4, nums:false, pts:[[0,3.2],[4,-3.2]]}},1,"Correct. A constant velocity of −3 m/s means the position drops by the same amount each second: a straight line sloping down."],
+  [{gr:{y:"x", t:4, lo:-4, hi:4, nums:false, pts:[[0,-3.2],[4,3.2]]}},0,"A line sloping up means positive velocity. This object's velocity is negative."],
+  [{gr:{y:"x", t:4, lo:-4, hi:4, nums:false, poly:[[0,4,3.2,0,-0.4]]}},0,"A curve means the velocity is changing. This velocity is constant at −3 m/s."]
+ ]},
+
+{n:13, topic:"Graph misconceptions",
+ stem:"A ball is thrown straight up. Up is positive. Its velocity graph crosses zero at 2 s, the moment it reaches the top.<br><b>What is the ball's acceleration at 2 s?<\/b>",
+ gr:{y:"v", t:4, lo:-20, hi:20, gx:1, gy:9.8, pts:[[0,19.6],[4,-19.6]]},
+ opts:[
+  ["0 "+MS2+", because the ball has stopped",0,"Velocity is zero for an instant, but the velocity is still <i>changing<\/i> (from up to down). The slope of the line at 2 s is the same as everywhere else."],
+  ["−9.8 "+MS2+" (9.8 "+MS2+" downward)",1,"Correct. The slope of this line is (−19.6 − 19.6) ÷ 4 = −9.8 "+MS2+" at every moment, including the top. Gravity never turns off."],
+  ["+9.8 "+MS2+", because the ball is about to come down",0,"The acceleration points down (negative) the whole flight: on the way up it slows the ball, on the way down it speeds the ball up."],
+  ["It switches from +9.8 to −9.8 "+MS2+" at the top",0,"The line is straight, so the slope never changes. The acceleration is −9.8 "+MS2+" the entire time."]
+ ],
+ watch:"Zero velocity does not mean zero acceleration. Acceleration is how velocity is changing."},
+
+{n:14, topic:"Graph misconceptions",
+ stem:"The graph shows the positions of runners A and B. The lines cross at 3 s.<br><b>What is true at 3 s?<\/b>",
+ gr:{y:"x", t:6, lo:0, hi:14, gx:1, gy:2, lines:[{pts:[[0,0],[6,12]], lab:"A"},{pts:[[0,9],[6,3]], lab:"B", dash:true}]},
+ opts:[
+  ["They have the same velocity.",0,"Same velocity would mean the same slope. A slopes up (+2 m/s) and B slopes down (−1 m/s)."],
+  ["They are at the same position.",1,"Correct. On a position graph, where lines cross, the objects share the same position (6 m) at the same time. They are passing each other."],
+  ["They both stop.",0,"Stopping would make the lines flat. Neither line is flat at 3 s."],
+  ["B is speeding up to catch A.",0,"Both lines are straight, so both velocities are constant. B is moving the opposite way from A."]
+ ],
+ watch:"Crossing lines on a position graph = same position. Crossing lines on a velocity graph = same velocity."}
+]});
+
+/* Section 2: Kinematics Problems */
+BANK.push({id:"kin", name:"Kinematics Problems", qs:[
+
+{n:1, topic:"Velocity",
+ stem:"A runner runs one full lap, 400 m, around a track in 80 s and finishes where she started.<br><b>What is her average velocity for the lap?<\/b>",
+ opts:[
+  ["5 m/s",0,"400 m ÷ 80 s = 5 m/s is her average <i>speed<\/i>. Velocity uses displacement, and she ended where she began."],
+  ["0 m/s",1,"Correct. Velocity = displacement ÷ change in time. Her displacement is 0 m because she finished at the starting line, so 0 m ÷ 80 s = 0 m/s."],
+  ["0.2 m/s",0,"This divides time by distance (80 ÷ 400). It's also the wrong idea: velocity uses displacement, which is 0 m here."],
+  ["32,000 m/s",0,"This multiplies 400 × 80. Velocity is a division: displacement ÷ time."]
+ ],
+ watch:"Distance is the whole path. Displacement is only start-to-finish, with a direction."},
+
+{n:2, topic:"Velocity",
+ stem:"A cyclist rides 1200 m due east in 150 s.<br><b>What is her average velocity?<\/b> Round to the nearest tenth.",
+ num:{ans:8.0, tol:0.05, unit:"m/s east", show:"8.0 m/s east"},
+ traps:[[0.125,0.01,"You flipped the division. Velocity = displacement ÷ time = 1200 m ÷ 150 s."],[180000,1,"You multiplied. Velocity = displacement ÷ time."]],
+ work:["velocity = displacement ÷ change in time","<i>v<\/i> = 1200 m ÷ 150 s","<i>v<\/i> = 8.0 m/s east"]},
+
+{n:3, topic:"Acceleration", ordered:true,
+ stem:"A car speeds up from 6 m/s to 24 m/s in 4.5 s.<br><b>What is its acceleration?<\/b>",
+ opts:[
+  ["less than 2 "+MS2,0,"Too small. Acceleration = (24 − 6) ÷ 4.5 = 4.0 "+MS2+"."],
+  ["between 2 and 3.5 "+MS2,0,"Check the subtraction: the change in velocity is 24 − 6 = 18 m/s, and 18 ÷ 4.5 = 4.0 "+MS2+"."],
+  ["between 3.5 and 4.5 "+MS2,1,"Correct. <i>a<\/i> = "+Dv+" ÷ "+Dt+" = (24 m/s − 6 m/s) ÷ 4.5 s = 18 ÷ 4.5 = 4.0 "+MS2+"."],
+  ["between 4.5 and 6 "+MS2,0,"24 ÷ 4.5 = 5.3 lands here. That uses the final velocity, not the <i>change<\/i> in velocity. Subtract the 6 m/s first."],
+  ["more than 6 "+MS2,0,"Too big. (24 − 6) ÷ 4.5 = 4.0 "+MS2+"."]
+ ],
+ watch:"Acceleration uses the change in velocity: final minus initial."},
+
+{n:4, topic:"Acceleration",
+ stem:"A bike rolling forward slows from 12 m/s to 3 m/s in 3.0 s. Forward is positive.<br><b>What is its acceleration?<\/b>",
+ opts:[
+  ["+3 "+MS2,0,"The size is right, but the sign isn't. The velocity went <i>down<\/i>, so the change is 3 − 12 = −9 m/s."],
+  ["−3 "+MS2,1,"Correct. <i>a<\/i> = (3 m/s − 12 m/s) ÷ 3.0 s = −9 ÷ 3 = −3 "+MS2+". Negative acceleration while moving in the positive direction means slowing down."],
+  ["−4 "+MS2,0,"This divides only the starting speed by the time (12 ÷ 3). Use the change in velocity: 3 − 12 = −9 m/s."],
+  ["+5 "+MS2,0,"This adds the speeds (12 + 3 = 15) before dividing. Acceleration uses the difference: final − initial."]
+ ],
+ watch:"Negative acceleration doesn't always mean slowing down. It means slowing down when the object moves in the positive direction."},
+
+{n:5, topic:"Choosing an equation",
+ stem:"A cart starts at 2 m/s and accelerates at 1.5 "+MS2+" over 12 m. You want its final velocity, and you don't know the time.<br><b>Which equation goes straight to the answer?<\/b>",
+ opts:[
+  [vf+" = "+vi+" + <i>at<\/i>",0,"This needs the time, which you don't have."],
+  [vf+sq+" = "+vi+sq+" + 2<i>ad<\/i>",1,"Correct. You know "+vi+", <i>a<\/i>, and <i>d<\/i>, and you want "+vf+". This is the one equation without time in it."],
+  ["<i>d<\/i> = ½<i>at<\/i>"+sq+" + "+vi+"<i>t<\/i>",0,"This one needs time and doesn't even contain "+vf+"."],
+  ["<i>d<\/i> = [("+vf+" + "+vi+") ÷ 2]<i>t<\/i>",0,"This needs the time too. With two unknowns ("+vf+" and <i>t<\/i>) you can't solve it alone."]
+ ],
+ watch:"List what you know and what you want first. Then pick the equation that leaves out the one you don't know."},
+
+{n:6, topic:"Kinematic equations",
+ stem:"A sprinter starts from rest and accelerates at 2.5 "+MS2+" for 4.0 s.<br><b>How far does she run in that time?<\/b> Round to the nearest whole number.",
+ num:{ans:20, tol:0.5, unit:"m", show:"20 m"},
+ traps:[[40,0.5,"You left out the ½ in <i>d<\/i> = ½<i>at<\/i>"+sq+" + "+vi+"<i>t<\/i>."],[5,0.2,"You forgot to square the time: <i>t<\/i>"+sq+" = (4.0 s)"+sq+" = 16."],[10,0.2,"That is her final velocity in m/s (2.5 × 4.0). The question asks for distance."]],
+ work:["Starts from rest, so "+vi+" = 0","<i>d<\/i> = ½<i>at<\/i>"+sq+" + "+vi+"<i>t<\/i>","<i>d<\/i> = ½(2.5 "+MS2+")(4.0 s)"+sq+" + 0","<i>d<\/i> = 20 m"]},
+
+{n:7, topic:"Kinematic equations", ordered:true,
+ stem:"A plane must reach 70 m/s to take off. Starting from rest, it accelerates at 2.8 "+MS2+".<br><b>What is the shortest runway it can use?<\/b>",
+ opts:[
+  ["less than 500 m",0,"Too short. "+vf+sq+" = 4900, and 4900 ÷ (2 × 2.8) = 875 m."],
+  ["between 500 and 800 m",0,"Too short. Use "+vf+sq+" = "+vi+sq+" + 2<i>ad<\/i>: <i>d<\/i> = 4900 ÷ 5.6 = 875 m."],
+  ["between 800 and 1000 m",1,"Correct. No time is given, so use "+vf+sq+" = "+vi+sq+" + 2<i>ad<\/i>. (70)"+sq+" = 0 + 2(2.8)<i>d<\/i>, so <i>d<\/i> = 4900 ÷ 5.6 = 875 m."],
+  ["between 1000 and 1500 m",0,"Check your arithmetic: 4900 ÷ 5.6 = 875 m."],
+  ["more than 1500 m",0,"4900 ÷ 2.8 = 1750 m leaves out the 2 in 2<i>ad<\/i>."]
+ ],
+ watch:"Forgetting the 2 in "+vf+sq+" = "+vi+sq+" + 2<i>ad<\/i>."},
+
+{n:8, topic:"Kinematic equations", ordered:true,
+ stem:"A car going 22 m/s brakes steadily and stops in 5.5 s.<br><b>How far does it travel while braking?<\/b>",
+ opts:[
+  ["less than 40 m",0,"Too short. Average velocity while braking is (22 + 0) ÷ 2 = 11 m/s, and 11 m/s × 5.5 s = 60.5 m."],
+  ["between 40 and 80 m",1,"Correct. <i>d<\/i> = [("+vf+" + "+vi+") ÷ 2]<i>t<\/i> = [(0 + 22) ÷ 2](5.5 s) = 11 m/s × 5.5 s = 60.5 m."],
+  ["between 80 and 120 m",0,"Too long. Use the average velocity, 11 m/s, times 5.5 s."],
+  ["more than 120 m",0,"22 × 5.5 = 121 m assumes the car kept going 22 m/s the whole time. It was slowing, so use the average velocity, 11 m/s."]
+ ],
+ watch:"When something speeds up or slows down steadily, use its average velocity, not its starting speed."},
+
+{n:9, topic:"Kinematic equations",
+ stem:"A rock is dropped from a bridge and hits the water 2.5 s later. Ignore air resistance.<br><b>How high is the bridge above the water?<\/b> Round to the nearest tenth.",
+ num:{ans:30.6, tol:0.06, unit:"m", show:"30.6 m"},
+ traps:[[61.3,0.1,"You left out the ½ in <i>d<\/i> = ½<i>at<\/i>"+sq+"."],[12.3,0.1,"You forgot to square the time: (2.5 s)"+sq+" = 6.25."],[24.5,0.1,"That is the rock's speed when it hits the water (9.8 × 2.5), in m/s."]],
+ work:["Dropped, so "+vi+" = 0 and <i>a<\/i> = 9.8 "+MS2,"<i>d<\/i> = ½<i>at<\/i>"+sq+" + "+vi+"<i>t<\/i>","<i>d<\/i> = ½(9.8 "+MS2+")(2.5 s)"+sq,"<i>d<\/i> = 30.6 m"]},
+
+{n:10, topic:"Kinematic equations", ordered:true,
+ stem:"A car starts from rest and accelerates at 3.0 "+MS2+" for 5.0 s. Then it cruises at a constant speed for 8.0 s.<br><b>What total distance does it cover?<\/b>",
+ opts:[
+  ["less than 100 m",0,"37.5 m is only the speeding-up stage. Add the cruising stage."],
+  ["between 100 and 140 m",0,"120 m is only the cruising stage (15 m/s × 8.0 s). Add the 37.5 m from speeding up."],
+  ["between 140 and 180 m",1,"Correct. Stage 1: <i>d<\/i> = ½(3.0)(5.0)"+sq+" = 37.5 m, and "+vf+" = 0 + 3.0 × 5.0 = 15 m/s. Stage 2: 15 m/s × 8.0 s = 120 m. Total: 157.5 m."],
+  ["between 180 and 220 m",0,"15 m/s × 13 s = 195 m assumes the car went 15 m/s for the whole trip. During the first 5 s it was still speeding up, so that stage only covers 37.5 m."],
+  ["more than 220 m",0,"Too far. Find each stage separately: 37.5 m + 120 m = 157.5 m."]
+ ],
+ watch:"Multi-stage problems: the final velocity of one stage is the initial velocity of the next."}
+]});
+
+/* Section 3: Projectiles. g = 9.8 m/s^2, ignore air resistance. */
+BANK.push({id:"proj", name:"Projectiles", qs:[
+
+{n:1, topic:"Projectile concepts",
+ stem:"A marble rolls off the edge of a table. Ignore air resistance.<br><b>What happens to its horizontal velocity while it falls?<\/b>",
+ opts:[
+  ["It stays the same.",1,"Correct. Once the marble leaves the table, the only force is gravity, and gravity pulls straight down. Nothing pushes it sideways, so "+vx+" stays constant (Newton's 1st Law)."],
+  ["It increases.",0,"An increase would need a sideways force. Gravity only acts vertically, so only "+vy+" changes."],
+  ["It decreases.",0,"With no air resistance, nothing slows the marble horizontally."],
+  ["It drops to zero by the time it lands.",0,"The marble lands moving sideways at the same "+vx+" it had leaving the table."]
+ ],
+ watch:"Horizontal and vertical motion are independent. Gravity only changes "+vy+"."},
+
+{n:2, topic:"Projectile concepts",
+ stem:"From the same height, at the same instant, Ana drops a ball and Ben throws an identical ball straight out horizontally. Ignore air resistance.<br><b>Which ball hits the ground first?<\/b>",
+ opts:[
+  ["Ana's dropped ball",0,"The dropped ball doesn't fall faster. Both start with "+vy+" = 0 and have the same downward acceleration."],
+  ["Ben's thrown ball",0,"Ben's sideways speed doesn't change how fast it falls. Horizontal motion doesn't affect vertical motion."],
+  ["They land at the same time.",1,"Correct. Both start with zero vertical velocity, fall the same height, and accelerate down at 9.8 "+MS2+". Time in the air depends only on the vertical motion."],
+  ["It depends on how hard Ben throws.",0,"Throwing harder makes Ben's ball land <i>farther away<\/i>, but not sooner or later."]
+ ]},
+
+{n:3, topic:"Horizontal launch",
+ stem:"A ball rolls off a 1.8 m high counter at 3.5 m/s.<br><b>How far from the base of the counter does it land?<\/b> Round to the nearest tenth.",
+ num:{ans:2.1, tol:0.06, unit:"m", show:"2.1 m"},
+ traps:[[1.5,0.06,"You left out the 2 when solving for time. From <i>d<\/i> = ½<i>gt<\/i>"+sq+", <i>t<\/i> = √(2<i>d<\/i> ÷ <i>g<\/i>) = √(3.6 ÷ 9.8)."],[6.3,0.06,"You multiplied the speed by the height. Find the fall time first, then multiply it by the horizontal speed."],[0.6,0.02,"That is the fall time in seconds. Multiply it by the 3.5 m/s horizontal speed."]],
+ work:["Vertical: 1.8 m = ½(9.8 "+MS2+")<i>t<\/i>"+sq,"<i>t<\/i> = √(3.6 ÷ 9.8) = 0.606 s","Horizontal: <i>d<\/i> = "+vx+"<i>t<\/i> = (3.5 m/s)(0.606 s)","<i>d<\/i> = 2.1 m"],
+ watch:"Time links the two directions. Find it from the vertical motion, then use it horizontally."},
+
+{n:4, topic:"Horizontal launch", ordered:true,
+ stem:"A stone is kicked horizontally off a 20 m cliff and lands 30 m from the base.<br><b>How fast was it kicked?<\/b>",
+ opts:[
+  ["less than 10 m/s",0,"Too slow. The fall takes 2.0 s, and covering 30 m in 2.0 s takes about 15 m/s."],
+  ["between 10 and 14 m/s",0,"Close, but too slow. <i>t<\/i> = √(2 × 20 ÷ 9.8) = 2.02 s, and 30 m ÷ 2.02 s = 14.8 m/s."],
+  ["between 14 and 16 m/s",1,"Correct. Vertical: 20 m = ½(9.8)<i>t<\/i>"+sq+", so <i>t<\/i> = 2.02 s. Horizontal: "+vx+" = 30 m ÷ 2.02 s = 14.8 m/s."],
+  ["between 16 and 25 m/s",0,"30 ÷ √(20 ÷ 9.8) = 21 m/s leaves the 2 out of <i>t<\/i> = √(2<i>d<\/i> ÷ <i>g<\/i>)."],
+  ["more than 25 m/s",0,"Too fast. Find the fall time (2.02 s), then divide the 30 m by it."]
+ ]},
+
+{n:5, topic:"Horizontal launch",
+ stem:"A dart is thrown horizontally at 8.0 m/s and travels 12 m sideways before it lands.<br><b>From what height was it thrown?<\/b> Round to the nearest tenth.",
+ num:{ans:11.0, tol:0.06, unit:"m", show:"11.0 m"},
+ traps:[[22.1,0.1,"You left out the ½ in <i>d<\/i> = ½<i>gt<\/i>"+sq+"."],[7.4,0.1,"You forgot to square the time: (1.5 s)"+sq+" = 2.25."],[14.7,0.1,"That is the dart's vertical speed at landing (9.8 × 1.5), in m/s."],[1.5,0.05,"That is the time in the air. Use it in the vertical equation to find the height."]],
+ work:["Horizontal: <i>t<\/i> = <i>d<\/i> ÷ "+vx+" = 12 m ÷ 8.0 m/s = 1.5 s","Vertical: <i>d<\/i> = ½<i>gt<\/i>"+sq,"<i>d<\/i> = ½(9.8 "+MS2+")(1.5 s)"+sq,"<i>d<\/i> = 11.0 m"]},
+
+{n:6, topic:"Angle launch",
+ stem:"A ball is launched at 20 m/s, 30° above the horizontal.<br><b>What are its horizontal and vertical starting velocities?<\/b>",
+ opts:[
+  [vx+" = 17.3 m/s, "+vy+" = 10.0 m/s",1,"Correct. "+vx+" = 20 cos 30° = 17.3 m/s and "+vy+" = 20 sin 30° = 10.0 m/s. At a low angle, most of the speed is horizontal."],
+  [vx+" = 10.0 m/s, "+vy+" = 17.3 m/s",0,"These are swapped. The horizontal part uses cosine (the side next to the angle); the vertical part uses sine."],
+  [vx+" = 10 m/s, "+vy+" = 10 m/s",0,"You can't split the speed evenly. 10 + 10 adds to 20, but the parts combine like a right triangle's legs, and they only match at 45°."],
+  [vx+" = 20 m/s, "+vy+" = 0 m/s",0,"That would be a horizontal launch. At 30°, part of the speed goes upward."]
+ ],
+ watch:"Horizontal = v cos θ. Vertical = v sin θ (when θ is measured from the ground)."},
+
+{n:7, topic:"Angle launch", ordered:true,
+ stem:"A soccer ball is kicked from the ground at 18 m/s, 40° above the horizontal, and lands on level ground.<br><b>How long is it in the air?<\/b>",
+ opts:[
+  ["less than 1.5 s",0,"1.18 s is the time to reach the peak. The ball still has to come back down, which takes just as long."],
+  ["between 1.5 and 2.0 s",0,"Too short. "+vy+" = 18 sin 40° = 11.6 m/s. Time to peak = 11.6 ÷ 9.8 = 1.18 s, and total time is twice that."],
+  ["between 2.0 and 3.0 s",1,"Correct. "+vy+" = 18 sin 40° = 11.6 m/s. At the peak "+vy+" = 0, so <i>t<\/i><sub>peak<\/sub> = 11.6 ÷ 9.8 = 1.18 s. On level ground, up and down take the same time: 2 × 1.18 = 2.36 s."],
+  ["between 3.0 and 4.0 s",0,"2 × 18 ÷ 9.8 = 3.67 s uses the full 18 m/s as if it were the vertical speed. Only the vertical part, 11.6 m/s, matters for time."],
+  ["more than 4.0 s",0,"Too long. Use the vertical part of the velocity: 2 × 11.6 ÷ 9.8 = 2.36 s."]
+ ],
+ watch:"Using the full launch speed in a vertical equation. Split it into parts first."},
+
+{n:8, topic:"Angle launch", ordered:true,
+ stem:"A water rocket is launched from the ground at 25 m/s, 55° above the horizontal.<br><b>What maximum height does it reach?<\/b>",
+ opts:[
+  ["less than 15 m",0,"Too low. "+vy+" = 25 sin 55° = 20.5 m/s, and (20.5)"+sq+" ÷ (2 × 9.8) = 21.4 m."],
+  ["between 15 and 25 m",1,"Correct. "+vy+" = 25 sin 55° = 20.5 m/s. At the top "+vy+" = 0, so 0 = (20.5)"+sq+" + 2(−9.8)<i>d<\/i>, and <i>d<\/i> = 420 ÷ 19.6 = 21.4 m."],
+  ["between 25 and 35 m",0,"25"+sq+" ÷ 19.6 = 31.9 m uses the whole 25 m/s. Only the vertical part, 20.5 m/s, carries it upward."],
+  ["between 35 and 45 m",0,"(20.5)"+sq+" ÷ 9.8 = 42.8 m leaves out the 2 in 2<i>ad<\/i>."],
+  ["more than 45 m",0,"Too high. Use only the vertical velocity and remember the 2: 420 ÷ 19.6 = 21.4 m."]
+ ]},
+
+{n:9, topic:"Angle launch",
+ stem:"A ball is thrown from the ground at 15 m/s, 35° above the horizontal, and lands on level ground.<br><b>How far away does it land?<\/b> Round to the nearest tenth.",
+ num:{ans:21.6, tol:0.15, unit:"m", show:"21.6 m (21.5 m also accepted if you rounded early)"},
+ traps:[[10.8,0.15,"That uses the time to the peak only. The ball lands after twice that time."],[26.3,0.2,"You used the full 15 m/s for horizontal speed. Use "+vx+" = 15 cos 35° = 12.3 m/s."],[15.1,0.2,"You used "+vy+" for horizontal speed. Horizontal is the cosine part: 12.3 m/s."]],
+ work:[vx+" = 15 cos 35° = 12.29 m/s; "+vy+" = 15 sin 35° = 8.60 m/s","<i>t<\/i><sub>peak<\/sub> = 8.60 ÷ 9.8 = 0.878 s; total <i>t<\/i> = 1.756 s","<i>d<\/i> = "+vx+"<i>t<\/i> = (12.29 m/s)(1.756 s)","<i>d<\/i> = 21.6 m"]},
+
+{n:10, topic:"Projectile concepts",
+ stem:"A ball is launched at an angle. Ignore air resistance.<br><b>At the very top of its path, what are its velocity and acceleration?<\/b>",
+ opts:[
+  ["Velocity is 0, and acceleration is 0.",0,"Only the vertical velocity is zero at the top. The ball is still moving sideways, and gravity is still pulling it down."],
+  ["Velocity is 0, and acceleration is 9.8 "+MS2+" down.",0,"The acceleration is right, but the ball still has its horizontal velocity at the top. Only "+vy+" is zero."],
+  ["Velocity is horizontal ("+vx+" only), and acceleration is 9.8 "+MS2+" down.",1,"Correct. At the peak "+vy+" = 0, but "+vx+" never changed. Gravity keeps accelerating the ball downward the whole flight."],
+  ["Velocity is horizontal ("+vx+" only), and acceleration is 0.",0,"Gravity doesn't switch off at the top. The acceleration is 9.8 "+MS2+" down everywhere along the path."]
+ ]},
+
+{n:11, topic:"Uneven ground", ordered:true,
+ stem:"From the edge of a 15 m cliff, a ball is thrown at 12 m/s, 30° above the horizontal. It lands on the flat ground below.<br><b>How far from the base of the cliff does it land?<\/b>",
+ opts:[
+  ["less than 15 m",0,"About 12.7 m uses the level-ground time (2"+vy+" ÷ <i>g<\/i>). The ball keeps falling another 15 m past launch height, so it's in the air longer."],
+  ["between 15 and 20 m",0,"About 18.2 m treats it as a horizontal launch and ignores the 6 m/s upward start. Include "+vy+"."],
+  ["between 20 and 24 m",0,"Too short. Solve −15 = 6<i>t<\/i> − 4.9<i>t<\/i>"+sq+" for <i>t<\/i> (2.47 s) and multiply by "+vx+" = 10.4 m/s."],
+  ["between 24 and 28 m",1,"Correct. "+vx+" = 12 cos 30° = 10.4 m/s; "+vy+" = 12 sin 30° = 6.0 m/s. Vertical: −15 = 6<i>t<\/i> − 4.9<i>t<\/i>"+sq+", so <i>t<\/i> = 2.47 s. Horizontal: 10.4 × 2.47 = 25.6 m."],
+  ["more than 28 m",0,"12 × 2.47 = 29.6 m uses the full 12 m/s for horizontal speed. Use "+vx+" = 10.4 m/s."]
+ ],
+ watch:"On uneven ground, up and down are not symmetric. Find the time without the quadratic by splitting the flight: up to the peak (6.0 ÷ 9.8 = 0.61 s, rising 1.84 m), then a drop from rest of 15 + 1.84 = 16.84 m (√(2 × 16.84 ÷ 9.8) = 1.85 s). Total: 2.47 s."}
+]});
+
+/* Section 4: Forces & Newton's Laws
+   fig: {f:[[force, dir r/l/u/d, length 0-1, value label]], v: dir of motion, txt: label in box}
+   Force keys: g, N, f, app, T, air, net. An option can be a diagram: [{fig:{...}}, credited, why] */
+BANK.push({id:"forces", name:"Forces & Newton's Laws", qs:[
+
+{n:1, topic:"Newton's 1st Law",
+ stem:"A space probe drifts through deep space, far from any star or planet, at 300 m/s. Its engines are off.<br><b>What happens to its motion?<\/b>",
+ opts:[
+  ["It slowly comes to a stop.",0,"Stopping is a change in motion, and that needs a net force. Out in deep space there is nothing to slow it down."],
+  ["It keeps moving at 300 m/s in a straight line.",1,"Correct. With no net force, an object in motion stays in motion at the same speed and direction. It keeps doing what it's been doing."],
+  ["It stops right away, because the engines are off.",0,"Engines change motion; they aren't needed to keep it. A force is required to change velocity, not to maintain it."],
+  ["It speeds up, because nothing is holding it back.",0,"Speeding up also needs a net force pointing forward. There isn't one."]
+ ],
+ watch:"Forces change motion. They are not needed to keep something moving."},
+
+{n:2, topic:"Newton's 1st Law",
+ stem:"An elevator moves upward at a constant speed.<br><b>How does the cable's tension compare to the elevator's weight?<\/b>",
+ opts:[
+  ["Tension is greater, because the elevator is moving up.",0,"Moving up doesn't need an extra force. Only <i>speeding up<\/i> upward would. At constant velocity the forces balance."],
+  ["Tension equals the weight.",1,"Correct. Constant velocity means no acceleration, so "+Fn+" = 0 N. The upward tension must exactly balance the downward weight."],
+  ["Tension is less, or the elevator would speed up.",0,"If tension were less than the weight, "+Fn+" would point down and the elevator would slow down."],
+  ["There's no way to tell without the elevator's mass.",0,"You don't need numbers to compare them. Constant velocity tells you the forces are balanced."]
+ ],
+ watch:"The direction of motion doesn't tell you the direction of the net force. Ask: is the velocity changing?"},
+
+{n:3, topic:"Acceleration and net force",
+ stem:"<b>Which of these objects is NOT accelerating?<\/b>",
+ opts:[
+  ["A car rounding a curve at a steady 20 m/s",0,"Its speed is steady, but its direction is changing. A change in direction is a change in velocity, so the car is accelerating."],
+  ["A ball rolling to a stop",0,"Slowing down is a change in velocity, so this is acceleration (negative, against the motion)."],
+  ["A train moving in a straight line at a steady 30 m/s",1,"Correct. Same speed, same direction: the velocity isn't changing, so there is no acceleration and "+Fn+" = 0 N."],
+  ["An apple falling from a tree",0,"The apple speeds up as it falls, at 9.8 "+MS2+"."]
+ ],
+ watch:"Acceleration = any change in velocity: speeding up, slowing down, or turning."},
+
+{n:4, topic:"Newton's 2nd Law",
+ stem:"A 1200 kg car is moving forward. The net force on it is 3600 N <u>backward<\/u>.<br><b>What is happening to the car?<\/b>",
+ opts:[
+  ["It is moving backward.",0,"The net force doesn't tell you which way it's moving. The car is still moving forward; the backward net force is changing that motion."],
+  ["It is slowing down at 3 "+MS2+".",1,"Correct. <i>a<\/i> = "+Fn+" ÷ <i>m<\/i> = 3600 N ÷ 1200 kg = 3 "+MS2+", backward. An acceleration opposite the motion slows the car down."],
+  ["It is speeding up at 3 "+MS2+".",0,"Speeding up needs the net force pointing the same way as the motion. Here it points opposite."],
+  ["It is moving at constant speed, because the forces are balanced.",0,"A 3600 N net force means the forces are <i>unbalanced<\/i>. Balanced would be "+Fn+" = 0 N."]
+ ]},
+
+{n:5, topic:"Newton's 2nd Law",
+ stem:"An 8.0 kg box is pushed across the floor. The free body diagram shows every force on it.<br><b>What is the box's acceleration?<\/b> Round to the nearest tenth.",
+ fig:{f:[["app","r",.7,"50 N"],["f","l",.3,"18 N"],["g","d",.6,"78.4 N"],["N","u",.6,"78.4 N"]]},
+ num:{ans:4.0, tol:0.05, unit:MS2, show:"4.0 "+MS2+" to the right"},
+ traps:[[6.25,0.02,"You used only the push (50 ÷ 8). Find the net force first: 50 N − 18 N = 32 N."],[8.5,0.05,"You added friction to the push. Friction points the other way, so subtract: 50 − 18 = 32 N."],[2.25,0.02,"That uses only friction. The net force is 50 N right minus 18 N left = 32 N right."]],
+ work:["Vertical: 78.4 N up − 78.4 N down = 0","Horizontal: "+Fn+" = 50 N − 18 N = 32 N right","<i>a<\/i> = "+Fn+" ÷ <i>m<\/i> = 32 N ÷ 8.0 kg","<i>a<\/i> = 4.0 "+MS2+" to the right"]},
+
+{n:6, topic:"Newton's 3rd Law",
+ stem:"A loaded truck and a small car collide head on.<br><b>How do the forces they exert on each other compare?<\/b>",
+ opts:[
+  ["The truck pushes harder on the car.",0,"The truck has more mass, but that changes the <i>effect<\/i>, not the size of the force. The car gets a bigger acceleration because its mass is smaller."],
+  ["The car pushes harder on the truck.",0,"Neither one pushes harder. 3rd Law pairs are always equal."],
+  ["They push on each other with equal force.",1,"Correct. When one object exerts a force on a second object, the second exerts an equal and opposite force on the first. The car is damaged more because the same force gives its smaller mass a bigger acceleration (<i>a<\/i> = <i>F<\/i> ÷ <i>m<\/i>)."],
+  ["The faster vehicle pushes harder.",0,"Speed doesn't change the pair. The forces are equal no matter who is going faster."]
+ ],
+ watch:"Equal forces, unequal effects. Use the 2nd Law to compare accelerations."},
+
+{n:7, topic:"Newton's 3rd Law",
+ stem:"A book rests on a table. Earth's gravity pulls down on the book.<br><b>What is the reaction force to Earth pulling down on the book?<\/b>",
+ opts:[
+  ["The table pushing up on the book",0,"The table's push is the normal force. It is equal and opposite to gravity here, but it is not the 3rd Law pair; both of those forces act on the <i>book<\/i>. A 3rd Law pair acts on two different objects."],
+  ["The book pulling up on Earth",1,"Correct. Earth pulls the book down, so the book pulls Earth up with an equal force. Swap the two objects to find the pair: Earth on book ↔ book on Earth."],
+  ["The book pushing down on the table",0,"That is the pair of the <i>normal force<\/i> (table pushes book up ↔ book pushes table down). It isn't a gravity force."],
+  ["There is no reaction, because the book isn't moving.",0,"3rd Law pairs exist whether or not anything moves. Every force has a partner."]
+ ],
+ watch:"To find the reaction, swap the objects: 'A on B' becomes 'B on A'. Two forces on the same object are never a 3rd Law pair."},
+
+{n:8, topic:"Free body diagrams",
+ stem:"Kayla pushes a sled across the snow.<br><b>Which force should NOT be drawn on the sled's free body diagram?<\/b>",
+ opts:[
+  ["Kayla's push on the sled",0,"This force acts on the sled, so it belongs on the diagram (as "+Fa+")."],
+  ["Earth's gravity on the sled",0,"Always include "+Fg+" when gravity is present."],
+  ["The sled's push back on Kayla",1,"Correct. That's the 3rd Law reaction, and it acts on Kayla, not the sled. Only one force of each 3rd Law pair is on a single object's diagram."],
+  ["The snow's friction on the sled",0,"Friction from the snow acts on the sled. The snow touches the sled, so it adds forces (friction and normal)."]
+ ],
+ watch:"The reaction force lies outside the FBD of a single object. Only draw forces acting <i>on<\/i> the system."},
+
+{n:9, topic:"Free body diagrams",
+ stem:"A skydiver falls at terminal velocity (a constant speed).<br><b>Which free body diagram is correct?<\/b>",
+ opts:[
+  [{fig:{f:[["g","d",.7],["air","u",.35]], txt:"diver", v:"d"}},0,"Gravity bigger than air resistance would leave a downward net force, so the diver would still be speeding up."],
+  [{fig:{f:[["g","d",.55],["air","u",.55]], txt:"diver", v:"d"}},1,"Correct. At terminal velocity the speed is constant, so "+Fn+" = 0 N. Air resistance has grown to equal the weight."],
+  [{fig:{f:[["g","d",.35],["air","u",.7]], txt:"diver", v:"d"}},0,"Air resistance bigger than gravity would mean an upward net force. The diver would be slowing down, like just after the parachute opens."],
+  [{fig:{f:[["g","d",.55]], txt:"diver", v:"d"}},0,"This leaves out air resistance. With gravity alone, the diver would keep speeding up."]
+ ]},
+
+{n:10, topic:"Net force",
+ stem:"A bucket is lowered on a rope. The free body diagram shows every force on it.<br><b>What is the net force?<\/b>",
+ fig:{f:[["T","u",.4,"30 N"],["g","d",.65,"50 N"]], txt:"bucket"},
+ opts:[
+  ["20 N down",1,"Correct. Opposite directions subtract: 50 N down − 30 N up = 20 N down. The longer arrow wins."],
+  ["20 N up",0,"The size is right, but gravity's arrow is longer, so the leftover force points down."],
+  ["80 N down",0,"Forces in opposite directions subtract, not add."],
+  ["0 N; No Direction",0,"Balanced would need equal arrows. 50 N and 30 N are not equal."]
+ ],
+ watch:"Always give a direction with a net force, unless it's 0 N."},
+
+{n:11, topic:"Mass vs. weight",
+ stem:"A 70 kg astronaut travels to the Moon, where <i>g<\/i> = 1.6 "+MS2+".<br><b>What are the astronaut's mass and weight on the Moon?<\/b>",
+ opts:[
+  ["Mass 70 kg, weight 112 N",1,"Correct. Mass is the amount of matter, so it stays 70 kg everywhere. Weight is the force of gravity: "+Fg+" = <i>mg<\/i> = 70 × 1.6 = 112 N."],
+  ["Mass 11.4 kg, weight 70 N",0,"Mass doesn't change when you travel. Only the weight (the gravity force) changes."],
+  ["Mass 70 kg, weight 686 N",0,"686 N is the weight on Earth (70 × 9.8). Use the Moon's <i>g<\/i>."],
+  ["Mass 0 kg, weight 0 N",0,"The Moon has gravity, just weaker than Earth's. And mass never drops to zero."]
+ ],
+ watch:"Mass (kg) is the same everywhere. Weight (N) = <i>mg<\/i> changes with <i>g<\/i>."},
+
+{n:12, topic:"Friction + kinematics", ordered:true,
+ stem:"A 40 kg crate is sliding across the floor at 6.0 m/s when the worker lets go. "+muk+" = 0.30.<br><b>How much farther does it slide before stopping?<\/b>",
+ opts:[
+  ["less than 3 m",0,"Too short. Friction slows it at 2.94 "+MS2+", and 36 ÷ (2 × 2.94) = 6.1 m."],
+  ["between 3 and 5 m",0,"Too short. Check the friction: "+Fk+" = 0.30 × 40 × 9.8 = 117.6 N, so <i>a<\/i> = 117.6 ÷ 40 = 2.94 "+MS2+"."],
+  ["between 5 and 7 m",1,"Correct. "+Fk+" = "+muk+"<i>mg<\/i> = 0.30 × 40 × 9.8 = 117.6 N. Only friction acts, so <i>a<\/i> = −117.6 ÷ 40 = −2.94 "+MS2+". Then 0 = (6.0)"+sq+" + 2(−2.94)<i>d<\/i>, so <i>d<\/i> = 36 ÷ 5.88 = 6.1 m."],
+  ["between 7 and 12 m",0,"Too far. Use "+vf+sq+" = "+vi+sq+" + 2<i>ad<\/i> with <i>a<\/i> = −2.94 "+MS2+"."],
+  ["more than 12 m",0,"36 ÷ 2.94 = 12.2 m leaves out the 2 in 2<i>ad<\/i>."]
+ ],
+ watch:"After the push stops, friction is the only horizontal force, so it sets the (negative) acceleration."},
+
+{n:13, topic:"Drag",
+ stem:"A skydiver falling at terminal velocity opens her parachute.<br><b>Right after it opens, what is the net force on her?<\/b>",
+ opts:[
+  ["Upward, so she slows down",1,"Correct. The parachute makes air resistance much bigger than her weight, so "+Fn+" points up while she is still moving down. She slows until air resistance shrinks back to equal her weight, at a new, lower terminal velocity."],
+  ["Upward, so she starts moving up",0,"An upward net force slows her down; it doesn't reverse her. She keeps falling, just more slowly."],
+  ["Zero, because she is at terminal velocity",0,"She <i>was<\/i> at terminal velocity. Opening the chute adds air resistance, so the forces stop balancing."],
+  ["Downward, because gravity is stronger",0,"Gravity didn't change. Air resistance jumped, and now it is bigger than her weight."]
+ ]},
+
+{n:14, topic:"2nd Law + kinematics",
+ stem:"A hockey stick pushes a 0.15 kg puck, at rest on frictionless ice, with a net force of 3.0 N for 0.10 s.<br><b>How fast is the puck moving when the stick loses contact?<\/b> Round to the nearest tenth.",
+ num:{ans:2.0, tol:0.05, unit:"m/s", show:"2.0 m/s"},
+ traps:[[20,0.1,"That's the acceleration in "+MS2+". Multiply by the 0.10 s to get the velocity."],[0.3,0.01,"You multiplied force by time without using the mass. First find <i>a<\/i> = "+Fn+" ÷ <i>m<\/i>."],[0.045,0.005,"You multiplied force by mass. <i>a<\/i> = "+Fn+" ÷ <i>m<\/i>, so divide."]],
+ work:["<i>a<\/i> = "+Fn+" ÷ <i>m<\/i> = 3.0 N ÷ 0.15 kg = 20 "+MS2,vf+" = "+vi+" + <i>at<\/i>",vf+" = 0 + (20 "+MS2+")(0.10 s)",vf+" = 2.0 m/s"],
+ watch:"Forces give you acceleration. Kinematics turns acceleration into velocity and distance."}
+]});
+
+/* Section 5: Energy. g = 9.8 m/s^2. */
+BANK.push({id:"energy", name:"Energy", qs:[
+
+{n:1, topic:"Kinetic energy",
+ stem:"A 0.40 kg soccer ball moves at 15 m/s.<br><b>How much kinetic energy does it have?<\/b> Round to the nearest whole number.",
+ num:{ans:45, tol:0.5, unit:"J", show:"45 J"},
+ traps:[[90,0.5,"You left out the ½ in KE = ½<i>mv<\/i>"+sq+"."],[3,0.1,"You forgot to square the velocity: (15 m/s)"+sq+" = 225."],[6,0.1,"That's 0.40 × 15. KE = ½<i>mv<\/i>"+sq+": take half and square the velocity."]],
+ work:["KE = ½<i>mv<\/i>"+sq,"KE = ½(0.40 kg)(15 m/s)"+sq,"KE = ½(0.40)(225)","KE = 45 J"]},
+
+{n:2, topic:"Kinetic energy",
+ stem:"A cyclist doubles her speed.<br><b>What happens to her kinetic energy?<\/b>",
+ opts:[
+  ["It doubles.",0,"Kinetic energy depends on <i>v<\/i>"+sq+", not <i>v<\/i>. Doubling the speed multiplies KE by 2"+sq+"."],
+  ["It becomes 4 times as big.",1,"Correct. KE = ½<i>mv<\/i>"+sq+". Double <i>v<\/i> and you get (2<i>v<\/i>)"+sq+" = 4<i>v<\/i>"+sq+", so KE is 4 times larger."],
+  ["It stays the same, because her mass didn't change.",0,"KE depends on both mass and speed. Her speed changed."],
+  ["It is cut in half.",0,"More speed means more kinetic energy, never less."]
+ ],
+ watch:"Speed is squared in KE. That's why stopping distance grows so fast with speed."},
+
+{n:3, topic:"Gravitational potential energy", ordered:true,
+ stem:"A 60 kg hiker climbs 250 m up a trail.<br><b>How much gravitational potential energy does she gain?<\/b>",
+ opts:[
+  ["less than 10,000 J",0,"Too small. "+GPE+" = <i>mg<\/i>"+Dh+" = 60 × 9.8 × 250 = 147,000 J."],
+  ["between 10,000 and 100,000 J",0,"60 × 250 = 15,000 leaves out <i>g<\/i>. "+GPE+" = <i>m<\/i> × <i>g<\/i> × "+Dh+"."],
+  ["between 100,000 and 200,000 J",1,"Correct. "+GPE+" = <i>mg<\/i>"+Dh+" = (60 kg)(9.8 "+MS2+")(250 m) = 147,000 J."],
+  ["more than 200,000 J",0,"Too large. 60 × 9.8 × 250 = 147,000 J."]
+ ]},
+
+{n:4, topic:"Energy storage",
+ stem:"A roller coaster car is held at rest at the top of the first hill. Measure height from the ground.<br><b>How is its energy stored?<\/b>",
+ opts:[
+  ["Kinetic energy only",0,"Kinetic energy is for things that are moving. The car is at rest, so KE = 0."],
+  ["Gravitational potential energy only",1,"Correct. It's high above the ground (GPE = <i>mg<\/i>"+Dh+") and not moving (KE = 0)."],
+  ["Both kinetic and gravitational potential energy",0,"It would have both if it were moving at the top. Held at rest, it has no kinetic energy."],
+  ["No energy, because it isn't moving",0,"Not moving means no <i>kinetic<\/i> energy. Its height still stores gravitational potential energy."]
+ ]},
+
+{n:5, topic:"Conservation of energy", ordered:true,
+ stem:"A ball is dropped from 5.0 m. Ignore air resistance.<br><b>How fast is it moving just before it hits the ground?<\/b>",
+ opts:[
+  ["less than 5 m/s",0,"Too slow. All of the "+GPE+" becomes KE: <i>v<\/i> = √(2<i>g<\/i>"+Dh+") = √98 = 9.9 m/s."],
+  ["between 5 and 8 m/s",0,"√(9.8 × 5) = 7.0 m/s leaves out the 2. From <i>mg<\/i>"+Dh+" = ½<i>mv<\/i>"+sq+", <i>v<\/i>"+sq+" = 2<i>g<\/i>"+Dh+"."],
+  ["between 8 and 11 m/s",1,"Correct. "+GPE+" at the top = KE at the bottom: <i>mg<\/i>"+Dh+" = ½<i>mv<\/i>"+sq+". The mass cancels: <i>v<\/i> = √(2 × 9.8 × 5.0) = √98 = 9.9 m/s."],
+  ["between 11 and 15 m/s",0,"Too fast. <i>v<\/i> = √(2 × 9.8 × 5.0) = 9.9 m/s."],
+  ["more than 15 m/s",0,"98 is <i>v<\/i>"+sq+". Take the square root: 9.9 m/s."]
+ ],
+ watch:"With no energy lost, mass cancels. A dropped object's speed depends only on the height."},
+
+{n:6, topic:"Thermal energy",
+ stem:"A 2.0 kg box starts at rest and slides down a ramp from 3.0 m high. 30% of its energy is dissipated as thermal energy by friction.<br><b>How fast is it moving at the bottom?<\/b> Round to the nearest tenth.",
+ num:{ans:6.4, tol:0.06, unit:"m/s", show:"6.4 m/s"},
+ traps:[[7.7,0.06,"That ignores friction. Only 70% of the "+GPE+" becomes kinetic energy."],[4.2,0.06,"You kept 30% of the energy. 30% is <i>dissipated<\/i>, so 70% stays as KE."],[41.2,0.1,"That's the kinetic energy in joules. Solve KE = ½<i>mv<\/i>"+sq+" for <i>v<\/i>."]],
+ work:["Start: "+GPE+" = <i>mg<\/i>"+Dh+" = (2.0)(9.8)(3.0) = 58.8 J","Thermal: 0.30 × 58.8 J = 17.64 J. KE left = 58.8 − 17.64 = 41.16 J","41.16 J = ½(2.0 kg)<i>v<\/i>"+sq,"<i>v<\/i> = √41.16 = 6.4 m/s"],
+ watch:"Find the starting energy, take out the thermal energy, then use what is left."},
+
+{n:7, topic:"Thermal energy",
+ stem:"<b>Which of these is NOT a way energy is usually dissipated as thermal energy?<\/b>",
+ opts:[
+  ["Friction between tires and the road",0,"Friction warms both surfaces. That's dissipated thermal energy."],
+  ["Air resistance on a falling leaf",0,"Air resistance warms the air and the leaf a little. That counts as dissipated energy."],
+  ["The sound of a ball bouncing",0,"Sound spreads out and ends up as a tiny bit of thermal energy in the air. It is one of the ways energy is dissipated."],
+  ["Compressing a spring and locking it in place",1,"Correct. A compressed spring stores elastic energy that can be released later. That's a store, not energy lost to the surroundings."]
+ ]},
+
+{n:8, topic:"Work and energy transfer",
+ stem:"A worker pushes a 50 kg cart from rest to 4.0 m/s on a frictionless floor.<br><b>How much work does the worker do on the cart?<\/b>",
+ opts:[
+  ["200 J",0,"That's 50 × 4.0. Work equals the change in energy: ½<i>mv<\/i>"+sq+" = ½ × 50 × 16 = 400 J."],
+  ["400 J",1,"Correct. Work = the energy transferred into the system = the change in KE. ½(50 kg)(4.0 m/s)"+sq+" − 0 = 400 J."],
+  ["800 J",0,"This leaves out the ½ in KE = ½<i>mv<\/i>"+sq+"."],
+  ["0 J, because there is no friction",0,"No friction means no energy is lost, but the cart's KE still increases, and that energy came from the worker."]
+ ],
+ watch:"Work = change in the system's energy. Find the energy before and after."},
+
+{n:9, topic:"Work and energy transfer",
+ stem:"You lift a 12 kg box onto a shelf 1.5 m higher at a constant speed.<br><b>How much work do you do on the box?<\/b> Round to the nearest tenth.",
+ num:{ans:176.4, tol:0.06, unit:"J", show:"176.4 J"},
+ traps:[[18,0.1,"12 × 1.5 leaves out <i>g<\/i>. The energy gained is "+GPE+" = <i>mg<\/i>"+Dh+"."],[117.6,0.1,"That's the box's weight (12 × 9.8), in N. Multiply by the 1.5 m height."]],
+ work:["Constant speed, so KE doesn't change","Work = change in "+GPE+" = <i>mg<\/i>"+Dh,"Work = (12 kg)(9.8 "+MS2+")(1.5 m)","Work = 176.4 J"]},
+
+{n:10, topic:"Power", ordered:true,
+ stem:"A 70 kg student runs up a flight of stairs 4.0 m high in 5.0 s.<br><b>What is her power output?<\/b>",
+ opts:[
+  ["less than 100 W",0,"70 × 4.0 ÷ 5.0 = 56 leaves out <i>g<\/i>. The work is the "+GPE+" gained: <i>mg<\/i>"+Dh+"."],
+  ["between 100 and 400 W",0,"Too small. Work = 70 × 9.8 × 4.0 = 2744 J, and 2744 ÷ 5.0 = 549 W."],
+  ["between 400 and 700 W",1,"Correct. Work = "+GPE+" gained = (70)(9.8)(4.0) = 2744 J. Power = work ÷ time interval = 2744 J ÷ 5.0 s = 549 W."],
+  ["between 700 and 2000 W",0,"Too big. Power = 2744 J ÷ 5.0 s = 549 W."],
+  ["more than 2000 W",0,"2744 is the work in joules. Power divides that by the 5.0 s it took."]
+ ]},
+
+{n:11, topic:"Power",
+ stem:"Two students lift identical boxes onto the same shelf. Maya takes 2 s; Leo takes 4 s.<br><b>Which statement is true?<\/b>",
+ opts:[
+  ["Maya does more work.",0,"Same box, same height: the same energy is transferred, so the work is equal."],
+  ["They do the same work, and Maya has more power.",1,"Correct. Work = "+GPE+" gained, which is the same for both. Power = work ÷ time, and Maya does it in half the time, so she has twice the power."],
+  ["They do the same work, and Leo has more power.",0,"Taking longer means <i>less<\/i> power. Power is how fast the work gets done."],
+  ["Leo does more work because he lifts for longer.",0,"Work depends on the energy transferred, not the time. Time only matters for power."]
+ ]},
+
+{n:12, topic:"Conservation of energy",
+ stem:"A ball is thrown straight up. Ignore air resistance.<br><b>As the ball rises, what happens to its energy?<\/b>",
+ opts:[
+  ["KE changes to "+GPE+", and the total stays the same.",1,"Correct. The ball slows (KE drops) as it rises (GPE grows). With no air resistance, nothing is dissipated, so the total stays constant."],
+  ["KE and "+GPE+" both increase.",0,"The ball slows down as it rises, so its KE decreases."],
+  ["The total energy decreases as it slows down.",0,"KE decreases, but that energy isn't lost. It moves into "+GPE+"."],
+  [GPE+" changes to KE.",0,"That's what happens on the way <i>down<\/i>. On the way up, KE turns into "+GPE+"."]
+ ]},
+
+{n:13, topic:"Thermal energy",
+ stem:"A sled slides across flat snow and gradually stops.<br><b>Where did its kinetic energy go?<\/b>",
+ opts:[
+  ["It was destroyed by friction.",0,"Energy is never destroyed. Friction transfers it somewhere else."],
+  ["Into thermal energy in the sled and snow (and a little sound)",1,"Correct. Friction dissipates the KE as thermal energy, warming the runners and the snow. A bit goes into sound, which also ends up as thermal energy."],
+  ["Into gravitational potential energy",0,"The snow is flat, so the sled doesn't gain height. "+GPE+" doesn't change."],
+  ["Into the sled's mass",0,"The sled's mass doesn't change. The energy spreads into the surroundings as thermal energy."]
+ ]},
+
+{n:14, topic:"Conservation of energy", ordered:true,
+ stem:"A roller coaster car moves at 10 m/s at the top of a hill 20 m high. Ignore friction.<br><b>How fast is it moving when it reaches the ground (0 m)?<\/b>",
+ opts:[
+  ["less than 15 m/s",0,"Too slow. The car starts with both KE and "+GPE+"; all of it becomes KE at the bottom."],
+  ["between 15 and 21 m/s",0,"About 19.8 m/s counts only the "+GPE+". The car was already moving at 10 m/s, so add its starting KE too."],
+  ["between 21 and 25 m/s",1,"Correct. ½<i>mv<\/i><sub>i<\/sub>"+sq+" + <i>mgh<\/i> = ½<i>mv<\/i><sub>f<\/sub>"+sq+". Mass cancels: "+vf+sq+" = 10"+sq+" + 2(9.8)(20) = 100 + 392 = 492, so "+vf+" = 22.2 m/s."],
+  ["between 25 and 30 m/s",0,"10 + 19.8 = 29.8 m/s adds the speeds. Energies add, speeds don't: add <i>v<\/i>"+sq+" terms, then take the square root."],
+  ["more than 30 m/s",0,"Too fast. "+vf+" = √(100 + 392) = 22.2 m/s."]
+ ],
+ watch:"Add energies, not speeds."},
+
+{n:15, topic:"Energy storage",
+ stem:"A battery-powered toy car starts from rest and speeds up across the floor.<br><b>Which describes the main energy transfer?<\/b>",
+ opts:[
+  ["Chemical energy in the battery → kinetic energy of the car, plus some thermal energy",1,"Correct. The battery's chemical store powers the motor, which gives the car KE. Some energy is always dissipated as thermal energy (warm motor, friction)."],
+  ["Kinetic energy → chemical energy",0,"That's backward. The battery runs down as the car speeds up."],
+  ["Gravitational potential energy → kinetic energy",0,"The floor is flat, so the car's height doesn't change."],
+  ["Thermal energy → kinetic energy",0,"Thermal energy is what gets dissipated, not the source here. The source is the battery's chemical energy."]
+ ]}
+]});
+
+/* Section 6: BIG Problems (cumulative, solved one step at a time)
+   parts: each part is MC (opts) or type-in (num). A part unlocks after the one before it is checked. */
+BANK.push({id:"big", name:"BIG Problems", qs:[
+
+{n:1, topic:"Forces + kinematics",
+ stem:"Jordan pulls a 30 kg sled across flat snow with a horizontal rope, using a 150 N force, for 4.0 s. Then the rope slips out of his hand. "+muk+" = 0.20.<br><b>Solve each stage in order.<\/b>",
+ parts:[
+  {ask:"<b>What is the friction force on the sled while it slides?<\/b>",
+   opts:[
+    ["58.8 N",1,"Correct. "+FN+" = "+Fg+" = 30 × 9.8 = 294 N on flat ground, so "+Fk+" = "+muk+FN+" = 0.20 × 294 N = 58.8 N."],
+    ["6.0 N",0,"0.20 × 30 uses the mass. Friction uses the normal force in newtons: 0.20 × 294 N."],
+    ["294 N",0,"294 N is the sled's weight (and the normal force). Multiply by "+muk+" = 0.20."],
+    ["30 N",0,"0.20 × 150 N uses the pull. Friction depends on the normal force, not the applied force."]
+   ]},
+  {ask:"<b>What is the sled's acceleration while Jordan pulls?<\/b> Round to the nearest hundredth.",
+   num:{ans:3.04, tol:0.006, unit:MS2, show:"3.04 "+MS2},
+   traps:[[5.0,0.01,"That uses the pull alone. Subtract friction first."],[6.96,0.01,"You added friction. It points against the motion, so subtract."]],
+   work:[Fn+" = 150 N − 58.8 N = 91.2 N","<i>a<\/i> = 91.2 N ÷ 30 kg = 3.04 "+MS2]},
+  {ask:"<b>How fast is the sled moving when the rope slips?<\/b> Round to the nearest tenth.",
+   num:{ans:12.2, tol:0.06, unit:"m/s", show:"12.2 m/s"},
+   traps:[[0.76,0.01,"You divided. "+vf+" = "+vi+" + <i>at<\/i> multiplies <i>a<\/i> by <i>t<\/i>."]],
+   work:[vf+" = "+vi+" + <i>at<\/i>",vf+" = 0 + (3.04 "+MS2+")(4.0 s)",vf+" = 12.16 m/s ≈ 12.2 m/s"]},
+  {ask:"<b>How far does the sled travel while Jordan pulls?<\/b> Round to the nearest tenth.",
+   num:{ans:24.3, tol:0.06, unit:"m", show:"24.3 m"},
+   traps:[[48.6,0.1,"You left out the ½ in <i>d<\/i> = ½<i>at<\/i>"+sq+" + "+vi+"<i>t<\/i>."],[6.1,0.1,"Square the time: (4.0 s)"+sq+" = 16."]],
+   work:["<i>d<\/i> = ½<i>at<\/i>"+sq+" + "+vi+"<i>t<\/i>","<i>d<\/i> = ½(3.04 "+MS2+")(4.0 s)"+sq+" + 0","<i>d<\/i> = 24.3 m"]},
+  {ask:"<b>After the rope slips, how much farther does the sled slide?<\/b> Round to the nearest tenth.",
+   num:{ans:37.7, tol:0.35, unit:"m", show:"37.7 m (38.0 m if you rounded the speed to 12.2 m/s first)"},
+   traps:[[75.4,0.6,"You left out the 2 in "+vf+sq+" = "+vi+sq+" + 2<i>ad<\/i>."],[24.3,0.1,"You used the acceleration from while he was pulling. Now only friction acts: <i>a<\/i> = −58.8 ÷ 30 = −1.96 "+MS2+"."]],
+   work:["Only friction acts: <i>a<\/i> = −58.8 N ÷ 30 kg = −1.96 "+MS2,"0 = (12.16 m/s)"+sq+" + 2(−1.96 "+MS2+")<i>d<\/i>","<i>d<\/i> = 147.9 ÷ 3.92 = 37.7 m"]},
+  {ask:"<b>What total distance does the sled travel?<\/b> Round to the nearest tenth.",
+   num:{ans:62.0, tol:0.35, unit:"m", show:"62.0 m (62.3 m if you rounded the speed first)"},
+   traps:[[37.7,0.35,"That's only the sliding stage. Add the 24.3 m from while he pulled."]],
+   work:["Total = pulling stage + sliding stage","24.3 m + 37.7 m = 62.0 m"]}
+ ],
+ watch:"After the rope slips, the acceleration changes. Each stage needs its own acceleration."},
+
+{n:2, topic:"Energy + projectiles",
+ stem:"A 0.50 kg ball starts at rest and rolls down a frictionless ramp 0.80 m tall that sits on a tabletop. At the bottom it rolls straight off the edge of the 1.2 m high table.<br><b>Solve each stage in order.<\/b>",
+ parts:[
+  {ask:"<b>How fast is the ball moving at the bottom of the ramp?<\/b> Round to the nearest hundredth.",
+   num:{ans:3.96, tol:0.011, unit:"m/s", show:"3.96 m/s"},
+   traps:[[2.8,0.01,"You left out the 2: <i>v<\/i> = √(2<i>g<\/i>"+Dh+"), not √(<i>g<\/i>"+Dh+")."],[15.68,0.02,"That's <i>v<\/i>"+sq+". Take the square root."],[6.26,0.02,"You used 0.80 m + 1.2 m. On the ramp, the ball only drops 0.80 m."]],
+   work:[GPE+" at the top = KE at the bottom (no friction)","<i>mg<\/i>"+Dh+" = ½<i>mv<\/i>"+sq+", so <i>v<\/i> = √(2<i>g<\/i>"+Dh+")","<i>v<\/i> = √(2 × 9.8 × 0.80) = √15.68","<i>v<\/i> = 3.96 m/s"]},
+  {ask:"<b>How long does the ball take to fall from the table to the floor?<\/b> Round to the nearest thousandth.",
+   num:{ans:0.495, tol:0.0015, unit:"s", show:"0.495 s"},
+   traps:[[0.35,0.005,"You left out the 2: <i>t<\/i> = √(2<i>d<\/i> ÷ <i>g<\/i>)."],[0.245,0.002,"You forgot to take the square root."]],
+   work:["It leaves horizontally, so "+vy+" starts at 0","1.2 m = ½(9.8 "+MS2+")<i>t<\/i>"+sq,"<i>t<\/i> = √(2.4 ÷ 9.8)","<i>t<\/i> = 0.495 s"]},
+  {ask:"<b>How far from the table's edge does the ball land?<\/b> Round to the nearest hundredth.",
+   num:{ans:1.96, tol:0.025, unit:"m", show:"1.96 m"},
+   traps:[[1.2,0.01,"That's the table's height. Horizontal distance = "+vx+" × time."],[4.75,0.02,"You multiplied the ramp speed by the table height. Use the fall time, 0.495 s."]],
+   work:["Horizontal: <i>d<\/i> = "+vx+"<i>t<\/i>","<i>d<\/i> = (3.96 m/s)(0.495 s)","<i>d<\/i> = 1.96 m"]},
+  {ask:"<b>What is the ball's horizontal velocity just before it hits the floor?<\/b>",
+   opts:[
+    ["3.96 m/s",1,"Correct. Nothing pushes the ball sideways in the air, so "+vx+" stays at the 3.96 m/s it had leaving the table."],
+    ["0 m/s",0,"The ball lands moving sideways. Only the vertical velocity changes during the fall."],
+    ["4.85 m/s",0,"4.85 m/s is the <i>vertical<\/i> velocity at landing (9.8 × 0.495). Gravity only changes "+vy+"; "+vx+" doesn't change."],
+    ["More than 3.96 m/s, because it fell 1.2 m",0,"Falling increases "+vy+", which makes the overall speed bigger, but "+vx+" stays 3.96 m/s."]
+   ]}
+ ],
+ watch:"Energy gives you the launch speed. Then horizontal and vertical motion are solved separately, linked by time."},
+
+{n:3, topic:"Uneven ground",
+ stem:"A golfer on a tee 8.0 m above the fairway hits a ball at 30 m/s, 40° above the horizontal. It lands on the fairway.<br><b>Solve each stage in order.<\/b>",
+ parts:[
+  {ask:"<b>What are the starting velocity components?<\/b>",
+   opts:[
+    [vx+" = 23.0 m/s, "+vy+" = 19.3 m/s",1,"Correct. "+vx+" = 30 cos 40° = 23.0 m/s; "+vy+" = 30 sin 40° = 19.3 m/s."],
+    [vx+" = 19.3 m/s, "+vy+" = 23.0 m/s",0,"Swapped. Horizontal uses cosine and vertical uses sine (angle measured from the ground)."],
+    [vx+" = 30 m/s, "+vy+" = 30 m/s",0,"Each component is only part of the 30 m/s."],
+    [vx+" = 15 m/s, "+vy+" = 15 m/s",0,"Splitting the speed in half doesn't work. Use cosine and sine."]
+   ]},
+  {ask:"<b>How long does the ball take to reach its peak?<\/b> Round to the nearest hundredth.",
+   num:{ans:1.97, tol:0.011, unit:"s", show:"1.97 s"},
+   traps:[[3.06,0.02,"You used the full 30 m/s. Only "+vy+" = 19.3 m/s matters for the vertical motion."],[3.94,0.02,"That's twice the time to the peak. The question asks for the peak only."]],
+   work:["At the peak, "+vy+" = 0","0 = 19.28 m/s + (−9.8 "+MS2+")<i>t<\/i>","<i>t<\/i> = 19.28 ÷ 9.8 = 1.97 s"]},
+  {ask:"<b>How high above the fairway does the ball get?<\/b> Round to the nearest tenth.",
+   num:{ans:27.0, tol:0.12, unit:"m", show:"27.0 m"},
+   traps:[[19.0,0.12,"That's the height above the <i>tee<\/i>. Add the 8.0 m the tee sits above the fairway."],[45.9,0.3,"You used the full 30 m/s. Only "+vy+" lifts the ball."]],
+   work:["Rise above the tee: 0 = (19.28)"+sq+" + 2(−9.8)<i>d<\/i>, so <i>d<\/i> = 371.8 ÷ 19.6 = 19.0 m","Height above the fairway: 19.0 m + 8.0 m = 27.0 m"]},
+  {ask:"<b>What is the ball's total time in the air?<\/b> Round to the nearest hundredth.",
+   num:{ans:4.31, tol:0.015, unit:"s", show:"4.31 s"},
+   traps:[[3.94,0.02,"That's the level-ground time (2 × 1.97 s). The ball falls 8.0 m farther than it rose, so it takes longer."],[2.35,0.02,"That's only the fall from the peak. Add the 1.97 s it took to get there."]],
+   work:["Up: 1.97 s","Down from the peak: 27.0 m = ½(9.8)<i>t<\/i>"+sq+", so <i>t<\/i> = √(54.0 ÷ 9.8) = 2.35 s","Total: 1.97 s + 2.35 s = 4.31 s (4.32 s if you rounded along the way)"]},
+  {ask:"<b>How far does the ball travel horizontally?<\/b> Round to the nearest tenth.",
+   num:{ans:99.1, tol:0.35, unit:"m", show:"99.1 m"},
+   traps:[[90.4,0.4,"That uses the level-ground time, 3.94 s. Use the full 4.31 s."],[129.3,0.5,"You used 30 m/s. Horizontal distance uses "+vx+" = 23.0 m/s."]],
+   work:["<i>d<\/i> = "+vx+"<i>t<\/i>","<i>d<\/i> = (22.98 m/s)(4.31 s)","<i>d<\/i> = 99.1 m"]}
+ ],
+ watch:"Splitting the flight at the peak avoids the quadratic: time up, then a drop from rest from the peak height to the ground."},
+
+{n:4, topic:"Energy + power",
+ stem:"A 600 kg roller coaster car is pulled up a 40 m lift hill at a slow, constant speed in 50 s. From the top (nearly at rest), it rolls down to ground level. On the way down, 15% of its energy is dissipated as thermal energy.<br><b>Solve each stage in order.<\/b>",
+ parts:[
+  {ask:"<b>How much work does the lift motor do on the car?<\/b>",
+   opts:[
+    ["24,000 J",0,"600 × 40 leaves out <i>g<\/i>. Work = "+GPE+" gained = <i>mg<\/i>"+Dh+"."],
+    ["235,200 J",1,"Correct. At constant speed, KE doesn't change, so all the work becomes "+GPE+": (600)(9.8)(40) = 235,200 J."],
+    ["4704 J",0,"That's the power in watts (work ÷ 50 s). Work is the energy transferred."],
+    ["0 J, because the speed is constant",0,"Constant speed means KE doesn't change, but "+GPE+" does. The motor transfers energy into the car's height."]
+   ]},
+  {ask:"<b>What is the motor's power?<\/b> Round to the nearest whole number.",
+   num:{ans:4704, tol:1, unit:"W", show:"4704 W"},
+   traps:[[11760000,100,"You multiplied by the time. Power = work ÷ time."],[480,1,"You used 600 × 40 ÷ 50, which leaves out <i>g<\/i>."]],
+   work:["Power = work ÷ time interval","<i>P<\/i> = 235,200 J ÷ 50 s","<i>P<\/i> = 4704 W"]},
+  {ask:"<b>How much energy is dissipated as thermal energy on the way down?<\/b>",
+   opts:[
+    ["35,280 J",1,"Correct. 15% of the 235,200 J: 0.15 × 235,200 = 35,280 J."],
+    ["199,920 J",0,"That's the 85% left as kinetic energy at the bottom, not the thermal part."],
+    ["15 J",0,"15% is a fraction of the total energy, not a number of joules."],
+    ["0 J, because energy is conserved",0,"Total energy is conserved, but some of it is dissipated as thermal energy (friction, air resistance, sound). The problem gives 15%."]
+   ]},
+  {ask:"<b>How fast is the car moving at ground level?<\/b> Round to the nearest tenth.",
+   num:{ans:25.8, tol:0.06, unit:"m/s", show:"25.8 m/s"},
+   traps:[[28.0,0.06,"That ignores the thermal energy. Only 85% of the energy is left as KE."],[666.4,0.5,"That's <i>v<\/i>"+sq+". Take the square root."],[10.8,0.1,"You used 15% as the kinetic energy. 15% is dissipated, and 85% is left."]],
+   work:["KE at the bottom = 235,200 J − 35,280 J = 199,920 J","199,920 J = ½(600 kg)<i>v<\/i>"+sq,"<i>v<\/i>"+sq+" = 666.4","<i>v<\/i> = 25.8 m/s"]}
+ ],
+ watch:"Track the energy like money: what came in (work), where it went (thermal), and what's left (KE)."}
+]});
+
+/* Flashcard decks, sorting drills, and the topic -> "Where to review this" map. */
+
+var U3="Unit 3 Newton's Laws Practice Test";
+var REVIEW = {
+  "Position vs. time": "Final review list, Kinematics: position vs. time (slope gives velocity). Your kinematics notes and unit test",
+  "Velocity vs. time": "Final review list, Kinematics: velocity vs. time (slope gives acceleration; area to zero gives displacement)",
+  "Acceleration vs. time": "Final review list, Kinematics: acceleration vs. time (area to zero gives change in velocity)",
+  "Comparing graphs": "Final review list, Kinematics: compare position, velocity, and acceleration graphs for every constant-acceleration case. The Graph Match drill in Additional Practice Tools",
+  "Graph misconceptions": "Final review list, Kinematics: common misconceptions and false assumptions based on graphs. Go back to the graph questions you missed on the kinematics test",
+  "Velocity": "Final review list, Kinematics problem solving: velocity = displacement ÷ change in time",
+  "Acceleration": "Final review list, Kinematics problem solving: acceleration = change in velocity ÷ change in time",
+  "Choosing an equation": "Final review list, Kinematic equations for constant acceleration. The Which Equation? drill in Additional Practice Tools",
+  "Kinematic equations": "Final review list, Kinematic equations for constant acceleration. The Equations flashcards",
+  "Projectile concepts": "Final review list, Projectiles. Your projectiles notes and unit test",
+  "Horizontal launch": "Final review list, Projectiles: horizontally launched (find velocity, distance, or height)",
+  "Angle launch": "Final review list, Projectiles: ground-to-ground angle launch (find height, peak or total time, distance)",
+  "Uneven ground": "Final review list, Projectiles: angle launch onto uneven ground (find distance)",
+  "Newton's 1st Law": "Final review list, Newton's 1st Law. "+U3+": 1st Law & FBDs",
+  "Acceleration and net force": "Final review list, Newton's 2nd Law: acceleration means a change in velocity (speed or direction). "+U3+": 2nd Law",
+  "Newton's 2nd Law": "Final review list, Newton's 2nd Law: net force = mass × acceleration. "+U3+": 2nd Law",
+  "Newton's 3rd Law": "Final review list, Newton's 3rd Law: action-reaction pairs. "+U3+": 3rd Law",
+  "Free body diagrams": "Final review list, Free body diagrams. "+U3+": 1st Law & FBDs",
+  "Net force": "Final review list, Free body diagrams: find net force from the difference in arrow lengths. "+U3+": 1st Law & FBDs",
+  "Mass vs. weight": "Final review list, Mass vs. weight. "+U3+": 2nd Law",
+  "Friction + kinematics": "Final review list, Solve problems: Newton's Laws, kinematics, and friction. "+U3+": Friction and BIG Problems",
+  "Drag": "Final review list, Solve problems with drag. "+U3+": Air Resistance & Drag",
+  "2nd Law + kinematics": "Final review list, Solve problems: Newton's Laws and kinematics. "+U3+": 2nd Law + Kinematics",
+  "Kinetic energy": "Final review list, Energy storage: kinetic energy = ½ × mass × velocity²",
+  "Gravitational potential energy": "Final review list, Energy storage: GPE = mass × g × change in height",
+  "Energy storage": "Final review list, Energy storage (kinetic, gravitational, thermal, and other types such as chemical and elastic)",
+  "Conservation of energy": "Final review list, Energy transfer. Your energy notes and unit test",
+  "Thermal energy": "Final review list, Thermal energy (dissipated by friction, air resistance, sound, and other means)",
+  "Work and energy transfer": "Final review list, Work = energy transferred into or out of the system = change in the system's energy",
+  "Power": "Final review list, Power = work ÷ time interval",
+  "Forces + kinematics": "Final review list, Solve problems: Newton's Laws, kinematics, and friction. "+U3+": BIG Problems",
+  "Energy + projectiles": "Final review list, Energy and Projectiles (horizontally launched)",
+  "Energy + power": "Final review list, Energy: work, power, and thermal energy"
+};
+
+var DECKS = [
+ {id:"terms", name:"Key terms", cards:[
+  ["Displacement","Change in position, start to finish, with a direction. Can be zero even after a long trip."],
+  ["Distance","The total length of the path traveled. Never negative."],
+  ["Velocity","Displacement ÷ change in time. Has a direction (it can be negative)."],
+  ["Acceleration","Change in velocity ÷ change in time. Any change in speed <i>or<\/i> direction."],
+  ["Negative acceleration","Acceleration in the negative direction. If the object moves in the positive direction, it is slowing down."],
+  ["Slope of a position vs. time graph","Velocity. Steeper = faster; flat = at rest; sloping down = moving in the negative direction."],
+  ["Slope of a velocity vs. time graph","Acceleration. Flat = constant velocity."],
+  ["Area under a velocity vs. time graph","Displacement (area below the axis counts as negative). Add all areas as positive for distance."],
+  ["Area under an acceleration vs. time graph","The change in velocity."],
+  ["Projectile","An object moving only under gravity after launch. Horizontal velocity stays constant; vertical velocity changes by 9.8 m/s each second."],
+  ["At the peak of a projectile's path","v<sub>y<\/sub> = 0, v<sub>x<\/sub> is unchanged, and acceleration is still 9.8 m/s<sup>2<\/sup> down."],
+  ["Newton's 1st Law","An object keeps doing what it's been doing (at rest, or moving at constant velocity) unless acted on by a net (unbalanced) force."],
+  ["Newton's 2nd Law","Net force = mass × acceleration. Acceleration results from a net force and points the same way."],
+  ["Newton's 3rd Law","When one object exerts a force on a second object, the second exerts an equal and opposite force on the first."],
+  ["Action-reaction pair","Two equal, opposite forces acting on two <i>different<\/i> objects, so they never cancel. Only one of the pair appears on a single object's FBD."],
+  ["Free body diagram (FBD)","Shows every force acting on one object. Start with F<sub>g<\/sub>, then add a force for everything touching it."],
+  ["Net force (F<sub>net<\/sub>)","What is left after combining every force. Opposite directions subtract. Give a direction unless it is 0 N."],
+  ["Mass vs. weight","Mass (kg) is the amount of matter, the same everywhere. Weight (N) is the force of gravity, F<sub>g<\/sub> = <i>mg<\/i>."],
+  ["Friction","A force opposing sliding. F<sub>f<\/sub> = μF<sub>N<\/sub>."],
+  ["Terminal velocity","Constant falling speed reached when air resistance equals weight, so F<sub>net<\/sub> = 0 N."],
+  ["Kinetic energy","Energy stored by anything that is moving. KE = ½<i>mv<\/i><sup>2<\/sup>."],
+  ["Gravitational potential energy","Energy stored by height in a gravitational field. GPE = <i>mg<\/i>Δh."],
+  ["Thermal energy (dissipated)","Energy spread into the surroundings by friction, air resistance, sound, and other means. Not destroyed, just no longer useful."],
+  ["Other energy stores","Chemical, elastic, electrical, light, magnetic, and more."],
+  ["Work","Energy transferred into or out of a system. It equals the change in the system's energy. Measured in joules (J)."],
+  ["Power","How fast work is done: work ÷ time interval. Measured in watts (W = J/s)."],
+  ["Conservation of energy","Energy is never created or destroyed. It is only transferred or changed from one store to another."]
+ ]},
+ {id:"eqs", name:"Equations", cards:[
+  ["Velocity","<i>v<\/i> = displacement ÷ change in time"],
+  ["Acceleration","<i>a<\/i> = (v<sub>f<\/sub> − v<sub>i<\/sub>) ÷ change in time"],
+  ["Kinematics: no final velocity given","<i>d<\/i> = ½<i>at<\/i><sup>2<\/sup> + v<sub>i<\/sub><i>t<\/i>"],
+  ["Kinematics: no time given","v<sub>f<\/sub><sup>2<\/sup> = v<sub>i<\/sub><sup>2<\/sup> + 2<i>ad<\/i>"],
+  ["Kinematics: no acceleration given","<i>d<\/i> = [(v<sub>f<\/sub> + v<sub>i<\/sub>) ÷ 2]<i>t<\/i>"],
+  ["Kinematics: no distance given","v<sub>f<\/sub> = v<sub>i<\/sub> + <i>at<\/i>"],
+  ["Horizontal launch: fall time","<i>t<\/i> = √(2<i>h<\/i> ÷ <i>g<\/i>), because v<sub>y<\/sub> starts at 0"],
+  ["Horizontal distance (any projectile)","<i>d<\/i> = v<sub>x<\/sub><i>t<\/i>"],
+  ["Launch velocity components","v<sub>x<\/sub> = <i>v<\/i> cos θ, v<sub>y<\/sub> = <i>v<\/i> sin θ"],
+  ["Time to the peak","<i>t<\/i> = v<sub>y<\/sub> ÷ <i>g<\/i>. On level ground, total time = 2 × that."],
+  ["Maximum height above launch","<i>h<\/i> = v<sub>y<\/sub><sup>2<\/sup> ÷ (2<i>g<\/i>)"],
+  ["Newton's 2nd Law","F<sub>net<\/sub> = <i>ma<\/i>, so <i>a<\/i> = F<sub>net<\/sub> ÷ <i>m<\/i>"],
+  ["Weight","F<sub>g<\/sub> = <i>mg<\/i>, with <i>g<\/i> = 9.8 m/s<sup>2<\/sup>"],
+  ["Friction","F<sub>f<\/sub> = μF<sub>N<\/sub>"],
+  ["Kinetic energy","KE = ½<i>mv<\/i><sup>2<\/sup>"],
+  ["Gravitational potential energy","GPE = <i>mg<\/i>Δh"],
+  ["Speed from a drop (no energy lost)","<i>v<\/i> = √(2<i>g<\/i>Δh)"],
+  ["Work","<i>W<\/i> = change in the system's energy"],
+  ["Power","<i>P<\/i> = <i>W<\/i> ÷ Δt"]
+ ]}
+];
+
+/* Sorting drills: each card is [clue, answer index, why]. */
+var DRILLS = [
+ {id:"eq", name:"Which Equation?", note:"Each clue gives what you know and what you want. Pick the one kinematic equation that solves it directly.",
+  labels:["v<sub>f<\/sub> = v<sub>i<\/sub> + <i>at<\/i>","<i>d<\/i> = ½<i>at<\/i><sup>2<\/sup> + v<sub>i<\/sub><i>t<\/i>","v<sub>f<\/sub><sup>2<\/sup> = v<sub>i<\/sub><sup>2<\/sup> + 2<i>ad<\/i>","<i>d<\/i> = [(v<sub>f<\/sub> + v<sub>i<\/sub>) ÷ 2]<i>t<\/i>"],
+  cards:[
+   ["Know: v<sub>i<\/sub>, <i>a<\/i>, <i>t<\/i>. Want: v<sub>f<\/sub>.",0,"No distance involved. v<sub>f<\/sub> = v<sub>i<\/sub> + <i>at<\/i> has exactly these four."],
+   ["A ball is dropped. How long until it is falling at 15 m/s?",0,"Know v<sub>i<\/sub> = 0, <i>a<\/i> = 9.8, v<sub>f<\/sub> = 15. Want <i>t<\/i>. No distance, so v<sub>f<\/sub> = v<sub>i<\/sub> + <i>at<\/i>."],
+   ["Know: v<sub>i<\/sub>, <i>a<\/i>, <i>t<\/i>. Want: <i>d<\/i>.",1,"No final velocity. <i>d<\/i> = ½<i>at<\/i><sup>2<\/sup> + v<sub>i<\/sub><i>t<\/i>."],
+   ["A rock falls for 3.0 s from rest. How far does it fall?",1,"Know v<sub>i<\/sub>, <i>a<\/i>, <i>t<\/i>; want <i>d<\/i>. No final velocity needed."],
+   ["How long does a horizontally launched ball take to fall 1.2 m?",1,"Vertically: v<sub>i<\/sub> = 0, <i>a<\/i> = 9.8, <i>d<\/i> = 1.2 m; want <i>t<\/i>. <i>d<\/i> = ½<i>at<\/i><sup>2<\/sup> + v<sub>i<\/sub><i>t<\/i>, with the v<sub>i<\/sub><i>t<\/i> term equal to zero."],
+   ["Know: v<sub>i<\/sub>, <i>a<\/i>, <i>d<\/i>. Want: v<sub>f<\/sub>.",2,"No time. v<sub>f<\/sub><sup>2<\/sup> = v<sub>i<\/sub><sup>2<\/sup> + 2<i>ad<\/i>."],
+   ["How high does a ball go if thrown straight up at 12 m/s?",2,"At the top v<sub>f<\/sub> = 0. Know v<sub>i<\/sub>, v<sub>f<\/sub>, <i>a<\/i>; want <i>d<\/i>. No time given."],
+   ["A car braking at −6 m/s<sup>2<\/sup> stops in 30 m. How fast was it going?",2,"Know v<sub>f<\/sub> = 0, <i>a<\/i>, <i>d<\/i>; want v<sub>i<\/sub>. No time."],
+   ["Know: v<sub>i<\/sub>, v<sub>f<\/sub>, <i>t<\/i>. Want: <i>d<\/i>.",3,"No acceleration given. Use average velocity × time."],
+   ["A bus slows from 20 m/s to 8 m/s in 6.0 s. How far does it go?",3,"Know v<sub>i<\/sub>, v<sub>f<\/sub>, <i>t<\/i>; want <i>d<\/i>. No acceleration needed: average velocity (14 m/s) × 6.0 s."],
+   ["A skater speeds up from 2 m/s to 6 m/s over 10 m. How long did it take?",3,"Know v<sub>i<\/sub>, v<sub>f<\/sub>, <i>d<\/i>; want <i>t<\/i>. The average-velocity equation has no <i>a<\/i> in it."]
+  ]},
+ {id:"law", name:"Which Law?", note:"Read the clue and pick the law it shows.",
+  labels:["1st Law","2nd Law","3rd Law"],
+  cards:[
+   ["A passenger lurches forward when a bus brakes suddenly.",0,"Her body keeps moving forward until a force (seat belt or seat) changes its motion. That's inertia."],
+   ["A probe in deep space coasts at constant velocity with its engines off.",0,"No net force, so its motion doesn't change."],
+   ["An elevator rising at constant speed has tension equal to its weight.",0,"Balanced forces mean constant velocity."],
+   ["The same push makes an empty cart accelerate faster than a full one.",1,"Same force, more mass, less acceleration: <i>a<\/i> = F<sub>net<\/sub> ÷ <i>m<\/i>."],
+   ["A car with a backward net force slows down while still moving forward.",1,"Acceleration points the same way as the net force. Opposite the motion means slowing down."],
+   ["A 0.15 kg puck gets a 20 m/s<sup>2<\/sup> acceleration from a 3 N net force.",1,"Calculating acceleration from net force and mass is the 2nd Law."],
+   ["A swimmer pushes the water back and moves forward.",2,"The water's forward push on the swimmer is the reaction to her push on the water."],
+   ["A truck and a small car push on each other with equal force in a crash.",2,"Action-reaction forces are always equal and opposite, on two different objects."],
+   ["Earth pulls a book down, and the book pulls Earth up just as hard.",2,"Swap the objects to find the pair: Earth on book ↔ book on Earth."]
+  ]},
+ {id:"graph", name:"Graph Match", note:"Read the description and pick the graph that shows it. Check the axis label in the clue.",
+  labels:["Flat line on the axis","Flat line off the axis","Straight sloped line","Curve"],
+  cards:[
+   ["Position vs. time for an object at rest at 4 m.",1,"Position stays at 4 m: a flat line above the axis."],
+   ["Position vs. time for an object moving at constant velocity.",2,"Position changes by the same amount every second: a straight sloped line."],
+   ["Position vs. time for an object speeding up.",3,"The slope (velocity) keeps growing, so the line curves and gets steeper."],
+   ["Velocity vs. time for an object at rest.",0,"v = 0 the whole time: a flat line on the time axis."],
+   ["Velocity vs. time for an object moving at constant velocity.",1,"Velocity never changes: a flat line above (or below) the axis."],
+   ["Velocity vs. time for an object speeding up at a constant rate.",2,"Constant acceleration = constant slope on a velocity graph."],
+   ["Acceleration vs. time for an object moving at constant velocity.",0,"No change in velocity, so a = 0: a flat line on the axis."],
+   ["Acceleration vs. time for a dropped ball.",1,"a = −9.8 m/s<sup>2<\/sup> (down) the whole time: a flat line off the axis."],
+   ["Acceleration vs. time for a car slowing down at a constant rate.",1,"Constant acceleration (negative here) is a flat line below the axis."]
+  ]}
+];
+
+</script>
+<script>
+(function(){
+"use strict";
+var $=function(id){ return document.getElementById(id); };
+var LETTERS="ABCDEFGH";
+var KEY="physics-final-review-fall-2026-v1";
+
+/* ---------- Normalize the bank ---------- */
+var ALL=[], BYID={};
+if(typeof BANK==="undefined" || !BANK.length){
+  $("qcard").innerHTML='<div class="empty"><p>The questions did not load. If you are hosting this page, make sure every .js file was uploaded next to index.html.</p></div>';
+  return;
+}
+BANK.forEach(function(sec){
+  sec.qs.forEach(function(q){
+    q.id=sec.id+"-"+q.n; q.sec=sec;
+    q.multi=!!q.parts;
+    if(!q.parts) q.parts=[{opts:q.opts, num:q.num, traps:q.traps, work:q.work, ordered:q.ordered}];
+    q.parts.forEach(function(p){ if(p.ordered==null) p.ordered=!!q.ordered; });
+    ALL.push(q); BYID[q.id]=q;
+  });
+});
+
+/* ---------- Storage ---------- */
+var S={ans:{}, flags:{}, opt:{unseen:true, shufQ:false, shufA:false}};
+try{ var raw=localStorage.getItem(KEY); if(raw){ var o=JSON.parse(raw); if(o&&o.ans) S.ans=o.ans; if(o&&o.flags) S.flags=o.flags; if(o&&o.opt) S.opt=Object.assign(S.opt,o.opt); } }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+Object.keys(S.ans).forEach(function(k){ if(!BYID[k]) delete S.ans[k]; });
+Object.keys(S.flags).forEach(function(k){ if(!BYID[k]) delete S.flags[k]; });
+
+/* ---------- Free body diagrams (SVG from data) ---------- */
+var SUB={g:"g",N:"N",f:"f",app:"app",T:"T",air:"air",net:"net"};
+var DIRS={r:[1,0],l:[-1,0],u:[0,-1],d:[0,1]};
+var NAMES={g:"gravity",N:"normal force",f:"friction",app:"applied force",T:"tension",air:"air resistance",net:"net force"};
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function fbd(spec,compact){
+  var h=compact?26:34, s="", minX=-h, maxX=h, minY=-h, maxY=h, desc=[];
+  function grow(x1,y1,x2,y2){ minX=Math.min(minX,x1,x2); maxX=Math.max(maxX,x1,x2); minY=Math.min(minY,y1,y2); maxY=Math.max(maxY,y1,y2); }
+  s+='<rect class="fbd-box" x="'+(-h)+'" y="'+(-h)+'" width="'+(2*h)+'" height="'+(2*h)+'" rx="4"/>';
+  if(spec.txt) s+='<text class="fbd-txt" x="0" y="5">'+esc(spec.txt)+'</text>';
+  (spec.f||[]).forEach(function(f){
+    var k=f[0], d=DIRS[f[1]], L=compact?18+(f[2]||.5)*64:34+(f[2]||.5)*120, val=f[3]||"", off=f[4]||0;
+    var px=d[1]!==0?off:0, py=d[0]!==0?off:0;
+    var x1=px+d[0]*h, y1=py+d[1]*h, x2=x1+d[0]*L, y2=y1+d[1]*L;
+    var hx=x2-d[0]*16, hy=y2-d[1]*16, wx=d[1]*9, wy=d[0]*9;
+    var col="var(--c-"+k+")";
+    s+='<path d="M'+x1+' '+y1+' L'+hx+' '+hy+'" stroke="'+col+'" stroke-width="5" stroke-linecap="round"/>';
+    s+='<polygon fill="'+col+'" points="'+x2+','+y2+' '+(hx+wx)+','+(hy+wy)+' '+(hx-wx)+','+(hy-wy)+'"/>';
+    var fs=compact?28:19, lab='F<tspan dy="6" font-size="'+Math.round(fs*.7)+'">'+SUB[k]+'</tspan>'+(val?'<tspan dy="-6"> = '+esc(val)+'</tspan>':'');
+    var wlen=(1+SUB[k].length*.6+(val?val.length+3:0))*fs*.56, tx, ty, anc;
+    if(f[1]==="r"){ tx=x2+8; ty=y2+6; anc="start"; grow(tx,ty-16,tx+wlen,ty+6); }
+    else if(f[1]==="l"){ tx=x2-8; ty=y2+6; anc="end"; grow(tx-wlen,ty-16,tx,ty+6); }
+    else if(off){ anc=off>0?"start":"end"; tx=x2+(off>0?6:-6); ty=f[1]==="u"?y2+4:y2+14; grow(off>0?tx:tx-wlen,ty-16,off>0?tx+wlen:tx,ty+6); }
+    else if(f[1]==="u"){ tx=x2; ty=y2-8; anc="middle"; grow(tx-wlen/2,ty-18,tx+wlen/2,ty); }
+    else { tx=x2; ty=y2+22; anc="middle"; grow(tx-wlen/2,ty-18,tx+wlen/2,ty+4); }
+    grow(x1,y1,x2,y2);
+    s+='<text class="fbd-lab" x="'+tx+'" y="'+ty+'" text-anchor="'+anc+'" fill="'+col+'" font-size="'+fs+'">'+lab+'</text>';
+    desc.push(NAMES[k]+(val?" "+val:"")+" "+({r:"right",l:"left",u:"up",d:"down"})[f[1]]);
+  });
+  if(spec.v){
+    var v=spec.v, a, b;
+    if(v==="r"){ a=[48,-54]; b=[118,-54]; } else if(v==="l"){ a=[-48,-54]; b=[-118,-54]; }
+    else if(v==="d"){ a=[74,-30]; b=[74,40]; } else { a=[74,40]; b=[74,-30]; }
+    var dv=DIRS[v], hx2=b[0]-dv[0]*13, hy2=b[1]-dv[1]*13;
+    s+='<path d="M'+a[0]+' '+a[1]+' L'+hx2+' '+hy2+'" stroke="var(--vcol)" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round"/>';
+    s+='<polygon fill="var(--vcol)" points="'+b[0]+','+b[1]+' '+(hx2+dv[1]*8)+','+(hy2+dv[0]*8)+' '+(hx2-dv[1]*8)+','+(hy2-dv[0]*8)+'"/>';
+    var vx=(v==="r"||v==="l")?(a[0]+b[0])/2:b[0]+16, vy=(v==="r"||v==="l")?a[1]-10:6;
+    s+='<text x="'+vx+'" y="'+vy+'" text-anchor="middle" fill="var(--vcol)" font-size="20" font-style="italic" font-weight="600">v</text>';
+    grow(Math.min(a[0],b[0]),Math.min(a[1],b[1])-28,Math.max(a[0],b[0])+26,Math.max(a[1],b[1]));
+    desc.push("moving "+({r:"right",l:"left",u:"up",d:"down"})[v]);
+  }
+  var pad=10, w=maxX-minX+2*pad, ht=maxY-minY+2*pad;
+  var label="Free body diagram: "+(desc.length?desc.join(", "):"a box with no forces");
+  return '<svg viewBox="'+(minX-pad)+' '+(minY-pad)+' '+w+' '+ht+'" role="img" aria-label="'+esc(label)+'">'+s+'</svg>';
+}
+
+/* ---------- Motion graphs (SVG from data) ---------- */
+var GT={x:["position (m)","x"],v:["velocity (m/s)","v"],a:["acceleration (m/s²)","a"]};
+var GCOL=["var(--accent)","var(--c-f)"];
+function gnum(n){ var r=Math.round(n*100)/100; return String(r).replace("-","−"); }
+function graph(spec,compact){
+  var W=compact?200:340, H=compact?132:224, L=compact?16:40, R=compact?14:14, T=compact?18:22, B=compact?14:30;
+  var series=spec.lines||[spec], tmax=spec.t, lo=spec.lo, hi=spec.hi;
+  function X(t){ return L+t/tmax*(W-L-R); }
+  function Y(v){ return T+(hi-v)/(hi-lo)*(H-T-B); }
+  var s="", y0=Y(Math.max(lo,Math.min(hi,0)));
+  if(!compact && spec.nums!==false){
+    if(spec.gx){ for(var t=spec.gx;t<=tmax+1e-9;t+=spec.gx) s+='<line class="gr-grid" x1="'+X(t)+'" y1="'+T+'" x2="'+X(t)+'" y2="'+Y(lo)+'"/>'; }
+    if(spec.gy){ for(var v=Math.ceil(lo/spec.gy-1e-9)*spec.gy;v<=hi+1e-9;v+=spec.gy) s+='<line class="gr-grid" x1="'+L+'" y1="'+Y(v)+'" x2="'+X(tmax)+'" y2="'+Y(v)+'"/>'; }
+  }
+  s+='<line class="gr-axis" x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+Y(lo)+'"/>';
+  s+='<line class="gr-axis" x1="'+L+'" y1="'+y0+'" x2="'+X(tmax)+'" y2="'+y0+'"/>';
+  if(!compact && spec.nums!==false){
+    var nt=Math.round(tmax/spec.gx), every=nt>8?2:1;
+    for(var i=0;i<=nt;i+=every){ var tt=i*spec.gx; s+='<text class="gr-num" x="'+X(tt)+'" y="'+(Y(lo)+15)+'" text-anchor="middle">'+gnum(tt)+'</text>'; }
+    var ny=Math.round((hi-lo)/spec.gy), ey=ny>8?2:1, k=0;
+    for(var v2=Math.ceil(lo/spec.gy-1e-9)*spec.gy;v2<=hi+1e-9;v2+=spec.gy){ if(k++%ey===0) s+='<text class="gr-num" x="'+(L-5)+'" y="'+(Y(v2)+4)+'" text-anchor="end">'+gnum(v2)+'</text>'; }
+    s+='<text class="gr-title" x="'+(L-4)+'" y="13">'+GT[spec.y][0]+'</text>';
+    s+='<text class="gr-title" x="'+X(tmax)+'" y="'+(H-1)+'" text-anchor="end">time (s)</text>';
+  } else {
+    s+='<text class="gr-title" x="'+(L+5)+'" y="'+(T-4)+'">'+GT[spec.y][1]+'</text>';
+    s+='<text class="gr-title" x="'+(X(tmax)+3)+'" y="'+(y0+(y0>H-B-4?-4:14))+'" text-anchor="end">t</text>';
+  }
+  series.forEach(function(sr,si){
+    var p=[];
+    if(sr.pts) p=sr.pts.map(function(q){ return [X(q[0]),Y(q[1])]; });
+    if(sr.poly) sr.poly.forEach(function(sg){ for(var j=0;j<=40;j++){ var tt=sg[0]+(sg[1]-sg[0])*j/40, d=tt-sg[0]; p.push([X(tt),Y(sg[2]+sg[3]*d+sg[4]*d*d)]); } });
+    var col=GCOL[si%2];
+    s+='<polyline fill="none" stroke="'+col+'" stroke-width="'+(compact?3.5:3)+'" stroke-linejoin="round" stroke-linecap="round"'+(sr.dash?' stroke-dasharray="8 5"':'')+' points="'+p.map(function(q){return q[0].toFixed(1)+","+q[1].toFixed(1);}).join(" ")+'"/>';
+    if(sr.lab){ var e=p[p.length-1]; s+='<text x="'+(e[0]+2)+'" y="'+(e[1]-7)+'" fill="'+col+'" font-size="14" font-weight="700" text-anchor="end">'+sr.lab+'</text>'; }
+  });
+  var name={x:"Position",v:"Velocity",a:"Acceleration"}[spec.y]+" vs. time graph";
+  var desc=series.map(function(sr){ return (sr.lab?sr.lab+": ":"")+(sr.pts?sr.pts.map(function(q){return "("+gnum(q[0])+" s, "+gnum(q[1])+")";}).join(" to "):"a curve"); }).join("; ");
+  return '<svg class="'+(compact?'gr-c':'gr')+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(name+(spec.nums===false?" (sketch)":": "+desc))+'">'+s+'</svg>';
+}
+function qFig(q){ return q.fig ? '<div class="fig">'+fbd(q.fig)+'</div>' : (q.gr ? '<div class="fig">'+graph(q.gr)+'</div>' : ''); }
+function optHTML(o){ if(o && typeof o==="object" && o.fig) return fbd(o.fig,true); if(o && typeof o==="object" && o.gr) return graph(o.gr,true); return o; }
+/* Draw every diagram choice on the same scale, so arrow lengths compare fairly. */
+function sharedFigs(opts){
+  var out={}, box=null;
+  opts.forEach(function(o,i){
+    if(!(o[0]&&typeof o[0]==="object"&&o[0].fig)) return;
+    var svg=fbd(o[0].fig,true), m=svg.match(/viewBox="([^"]+)"/), v=m[1].split(" ").map(Number);
+    out[i]=svg;
+    if(!box) box=[v[0],v[1],v[0]+v[2],v[1]+v[3]];
+    else box=[Math.min(box[0],v[0]),Math.min(box[1],v[1]),Math.max(box[2],v[0]+v[2]),Math.max(box[3],v[1]+v[3])];
+  });
+  if(!box) return out;
+  var vb=box[0]+" "+box[1]+" "+(box[2]-box[0])+" "+(box[3]-box[1]);
+  Object.keys(out).forEach(function(k){ out[k]=out[k].replace(/viewBox="[^"]+"/,'viewBox="'+vb+'"'); });
+  return out;
+}
+function plain(o){ if(o && typeof o==="object" && (o.fig||o.gr)){ return "(diagram)"; } return o; }
+
+/* ---------- Helpers ---------- */
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function count(fn){ return ALL.filter(fn).length; }
+function isMissed(q){ var a=S.ans[q.id]; return !!a && !a.ok; }
+function isCorrect(q){ var a=S.ans[q.id]; return !!a && a.ok; }
+function reviewLine(q){ var r=REVIEW[q.topic]; return r ? '<p class="src"><b>Where to review this:</b> '+r+'.</p>' : ''; }
+function parseNum(str){ var t=String(str).replace(/,/g,"").replace(/\s+/g,"").replace(/−/g,"-"); var m=t.match(/-?\d*\.?\d+(e-?\d+)?/i); return m ? parseFloat(m[0]) : NaN; }
+function fmtNum(x){ return (Math.round(x*10000)/10000).toLocaleString("en-US",{maximumFractionDigits:4}); }
+
+/* ---------- Stats ---------- */
+function renderStats(){
+  var answered=Object.keys(S.ans).length, right=count(isCorrect);
+  $("stSeen").textContent=answered+" / "+ALL.length;
+  $("stAcc").textContent=answered?Math.round(100*right/answered)+"%":"–";
+  $("stMiss").textContent=count(isMissed);
+  $("stFlag").textContent=Object.keys(S.flags).length;
+}
+
+/* ---------- Tabs ---------- */
+var TAB="practice";
+["practice","tools","review"].forEach(function(t){
+  $("tab-"+t).onclick=function(){ showTab(t); };
+});
+function showTab(t){
+  TAB=t;
+  ["practice","tools","review"].forEach(function(x){ $("tab-"+x).setAttribute("aria-selected",String(x===t)); $("panel-"+x).hidden=x!==t; });
+  if(t==="tools") renderTools();
+  if(t==="review") renderReview();
+  if(t==="practice"){ renderChips(); }
+}
+
+/* ---------- Reset (two-step, no confirm()) ---------- */
+var armT=null;
+$("resetBtn").onclick=function(){
+  var b=$("resetBtn");
+  if(!b.classList.contains("armed")){
+    b.classList.add("armed"); b.textContent="Tap again to erase everything";
+    clearTimeout(armT); armT=setTimeout(function(){ b.classList.remove("armed"); b.textContent="Reset progress"; },4000);
+    return;
+  }
+  clearTimeout(armT); b.classList.remove("armed"); b.textContent="Progress cleared";
+  S.ans={}; S.flags={}; save();
+  setTimeout(function(){ b.textContent="Reset progress"; },1800);
+  FILTER="mixed"; buildOrder(true); renderAll();
+};
+
+/* ---------- Practice ---------- */
+var FILTER="mixed", ORDER=[], POS=0, CUR=null;
+function inFilter(q){
+  if(FILTER==="mixed") return true;
+  if(FILTER==="missed") return isMissed(q);
+  if(FILTER==="flagged") return !!S.flags[q.id];
+  return q.sec.id===FILTER;
+}
+function buildOrder(resetPos){
+  var list=ALL.filter(inFilter);
+  if(S.opt.shufQ) list=shuffle(list);
+  if(S.opt.unseen){ var a=list.filter(function(q){return !S.ans[q.id];}), b=list.filter(function(q){return !!S.ans[q.id];}); list=a.concat(b); }
+  var curId=ORDER[POS];
+  ORDER=list.map(function(q){return q.id;});
+  if(resetPos || ORDER.indexOf(curId)<0) POS=0; else POS=ORDER.indexOf(curId);
+  CUR=null;
+}
+function renderChips(){
+  var c=$("filterChips"), html="";
+  var items=[["mixed","Mixed"]].concat(BANK.map(function(s){return [s.id,s.name];}));
+  items.push(["missed","Missed only ("+count(isMissed)+")"]);
+  items.push(["flagged","Flagged ("+Object.keys(S.flags).length+")"]);
+  items.forEach(function(it){
+    var dis=(it[0]==="missed"&&!count(isMissed))||(it[0]==="flagged"&&!Object.keys(S.flags).length);
+    html+='<button class="chip" type="button" data-f="'+it[0]+'" aria-pressed="'+(FILTER===it[0])+'"'+(dis?' disabled':'')+'>'+it[1]+'</button>';
+  });
+  c.innerHTML=html;
+  c.querySelectorAll(".chip").forEach(function(b){ b.onclick=function(){ FILTER=b.getAttribute("data-f"); buildOrder(true); renderChips(); renderQuestion(); scrollToCard(); }; });
+  var sel=c.querySelector('[aria-pressed="true"]'); if(sel&&sel.scrollIntoView&&window.innerWidth<=620){ try{ sel.scrollIntoView({block:"nearest",inline:"nearest"}); }catch(e){} }
+}
+["optUnseen","optShufQ","optShufA"].forEach(function(id){
+  var key={optUnseen:"unseen",optShufQ:"shufQ",optShufA:"shufA"}[id];
+  $(id).checked=!!S.opt[key];
+  $(id).onchange=function(){ S.opt[key]=$(id).checked; save(); if(key==="shufA"){ CUR=null; renderQuestion(); } else { buildOrder(true); renderQuestion(); } };
+});
+
+function newState(q){
+  return {q:q, step:0, res:[], sel:[], order:q.parts.map(function(p){
+    var idx=(p.opts||[]).map(function(_,i){return i;});
+    return (p.opts && S.opt.shufA && !p.ordered) ? shuffle(idx) : idx;
+  })};
+}
+
+function renderQuestion(){
+  var card=$("qcard");
+  if(!ORDER.length){
+    var what=FILTER==="missed"?"Questions you miss will show up here so you can retry them.":FILTER==="flagged"?"Use the Flag button on any question to save it here.":"No questions in this view.";
+    card.innerHTML='<div class="empty"><p>'+what+'</p><button class="btn pri" type="button" id="toMixed">Practice all questions</button></div>';
+    $("toMixed").onclick=function(){ FILTER="mixed"; buildOrder(true); renderChips(); renderQuestion(); };
+    $("prevBtn").disabled=true; $("nextBtn").disabled=true; return;
+  }
+  if(POS>=ORDER.length){ renderEnd(); return; }
+  var q=BYID[ORDER[POS]];
+  if(!CUR || CUR.q!==q) CUR=newState(q);
+  var st=CUR, prev=S.ans[q.id];
+  var html='<div class="qtop"><div class="meta">'+q.sec.name+' · '+q.topic+' · '+(POS+1)+' of '+ORDER.length+' in this view</div>'+
+    '<button class="flag" type="button" id="flagBtn" aria-pressed="'+(!!S.flags[q.id])+'">'+(S.flags[q.id]?"⚑ Flagged":"⚐ Flag")+'</button></div>'+
+    '<div class="bar" aria-hidden="true"><i style="width:'+((POS+1)/ORDER.length*100)+'%"></i></div>'+
+    '<p class="stem">'+q.stem+'</p>';
+  if(prev && st.step===0 && !st.res.length) html+='<p class="last">Last time: '+(prev.ok?"correct":"missed")+'. Try it again.</p>';
+  html+=qFig(q);
+  q.parts.forEach(function(p,pi){ if(pi<=st.step) html+=partHTML(q,p,pi); });
+  if(st.res.length===q.parts.length){
+    if(q.watch) html+='<div class="watch"><h4>Watch for</h4>'+q.watch+'</div>';
+    html+=reviewLine(q);
+  }
+  card.innerHTML=html;
+  wirePart(q);
+  $("flagBtn").onclick=function(){
+    if(S.flags[q.id]) delete S.flags[q.id]; else S.flags[q.id]=1;
+    save(); renderStats(); renderChips();
+    var b=$("flagBtn"); b.setAttribute("aria-pressed",String(!!S.flags[q.id])); b.textContent=S.flags[q.id]?"⚑ Flagged":"⚐ Flag";
+  };
+  $("prevBtn").disabled=POS===0;
+  $("nextBtn").disabled=false;
+  $("nextBtn").textContent=POS===ORDER.length-1?"Finish →":"Next →";
+}
+
+function partHTML(q,p,pi){
+  var st=CUR, done=st.res[pi], h='<div class="part" data-part="'+pi+'">';
+  if(q.multi) h+='<div class="plab">Step '+"abcdefg"[pi]+'</div>';
+  if(p.ask) h+='<p class="ask">'+p.ask+'</p>';
+  if(done) h+='<div class="banner '+(done.ok?'ok':'bad')+'">'+(done.ok?'✓ Correct.':'✗ Not quite.')+(done.ok||!p.opts?'':' <span>The explanations below show why each choice works or fails.</span>')+'</div>';
+  if(p.opts){
+    var figs=p.opts.some(function(o){ return o[0]&&typeof o[0]==="object"; });
+    var vbs={}; if(figs) vbs=sharedFigs(p.opts);
+    h+='<div class="opts'+(figs?' figs':'')+'">';
+    st.order[pi].forEach(function(oi,k){
+      var o=p.opts[oi];
+      if(!done){
+        h+='<button class="opt" type="button" data-oi="'+oi+'" aria-pressed="'+(st.sel[pi]===oi)+'"><span class="orow"><span class="ltr">'+LETTERS[k]+'</span><span class="otext">'+(vbs[oi]||optHTML(o[0]))+'</span></span></button>';
+      } else {
+        var picked=done.v===oi, cls=o[1]?' correct':(picked?' wrong':'');
+        var open=!done.ok || picked || (!done.ok && o[1]);
+        h+='<div class="opt done'+cls+'" data-oi="'+oi+'"><span class="orow"><span class="ltr">'+LETTERS[k]+'</span><span class="otext">'+(vbs[oi]||optHTML(o[0]))+
+          (picked?'<div class="tag">Your answer</div>':(o[1]&&!done.ok?'<div class="tag">Correct answer</div>':''))+'</span></span>'+
+          (open?'<div class="why">'+o[2]+'</div>':'<button class="whybtn" type="button" data-why="'+oi+'">Why not this one?</button><div class="why" hidden>'+o[2]+'</div>')+'</div>';
+      }
+    });
+    h+='</div>';
+    if(!done) h+='<button class="check" type="button" data-check="'+pi+'"'+(st.sel[pi]==null?' disabled':'')+'>Check answer</button>';
+  } else {
+    var n=p.num;
+    if(!done){
+      h+='<div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" id="num'+pi+'" aria-label="Your answer'+(n.unit?' in '+n.unit.replace(/<[^>]+>/g,""):'')+'" placeholder="Your answer">'+(n.unit?'<span class="unit">'+n.unit+'</span>':'')+
+        '<button class="check" type="button" data-check="'+pi+'">Check answer</button></div><p class="msg" id="msg'+pi+'" hidden>Type a number first.</p>';
+    } else {
+      h+='<div class="rchoice '+(done.ok?'c':'w')+'">You typed: <b>'+esc(done.raw)+'</b>'+(n.unit?' '+n.unit:'')+'</div>';
+      h+='<div class="rchoice c">Answer: <b>'+n.show+'</b></div>';
+      if(!done.ok && done.trap!=null) h+='<div class="trap">'+p.traps[done.trap][2]+'</div>';
+    }
+  }
+  if(done && p.work) h+='<div class="work"><h4>The work</h4><ol>'+p.work.map(function(w){return '<li>'+w+'</li>';}).join("")+'</ol></div>';
+  return h+'</div>';
+}
+
+function wirePart(q){
+  var card=$("qcard"), st=CUR;
+  card.querySelectorAll("button.opt").forEach(function(b){
+    b.onclick=function(){
+      var pi=+b.closest(".part").getAttribute("data-part");
+      st.sel[pi]=+b.getAttribute("data-oi");
+      b.parentNode.querySelectorAll("button.opt").forEach(function(x){ x.setAttribute("aria-pressed",String(x===b)); });
+      var c=card.querySelector('[data-check="'+pi+'"]'); if(c) c.disabled=false;
+    };
+  });
+  card.querySelectorAll(".whybtn").forEach(function(b){
+    b.onclick=function(){ var w=b.nextElementSibling; w.hidden=!w.hidden; b.textContent=w.hidden?"Why not this one?":"Hide"; };
+  });
+  card.querySelectorAll("[data-check]").forEach(function(b){
+    var pi=+b.getAttribute("data-check");
+    b.onclick=function(){ check(q,pi); };
+    var inp=$("num"+pi); if(inp) inp.onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); check(q,pi); } };
+  });
+}
+
+function check(q,pi){
+  var st=CUR, p=q.parts[pi], res, anchor;
+  if(p.opts){
+    var oi=st.sel[pi]; if(oi==null) return;
+    anchor=$("qcard").querySelector('.part[data-part="'+pi+'"] [data-oi="'+oi+'"]');
+    res={v:oi, ok:!!p.opts[oi][1]};
+  } else {
+    var inp=$("num"+pi), x=parseNum(inp.value);
+    if(isNaN(x)){ $("msg"+pi).hidden=false; inp.focus(); return; }
+    anchor=inp;
+    var ok=Math.abs(x-p.num.ans)<=p.num.tol+1e-9, trap=null;
+    if(!ok && p.traps) p.traps.forEach(function(t,i){ if(trap==null && Math.abs(x-t[0])<=t[1]+1e-9) trap=i; });
+    res={v:x, raw:inp.value.trim(), ok:ok, trap:trap};
+  }
+  var before=anchor.getBoundingClientRect().top;
+  st.res[pi]=res;
+  if(pi<q.parts.length-1) st.step=pi+1;
+  if(st.res.length===q.parts.length && st.res.every(Boolean)){
+    S.ans[q.id]={ok:st.res.every(function(r){return r.ok;}), parts:st.res.map(function(r){ return {v:r.v, raw:r.raw, ok:r.ok, trap:r.trap}; }), t:Date.now()};
+    save(); renderStats(); renderChips();
+  }
+  renderQuestion();
+  var again=p.opts ? $("qcard").querySelector('.part[data-part="'+pi+'"] [data-oi="'+res.v+'"]') : $("qcard").querySelector('.part[data-part="'+pi+'"] .rchoice');
+  if(again){ var after=again.getBoundingClientRect().top; if(Math.abs(after-before)>1) window.scrollBy(0,after-before); }
+  var nextInp=$("num"+(pi+1)); if(nextInp && pi<q.parts.length-1){ try{ nextInp.focus({preventScroll:true}); }catch(e){} }
+}
+
+function renderEnd(){
+  var ids=ORDER, done=ids.filter(function(id){return S.ans[id];}).length, right=ids.filter(function(id){return S.ans[id]&&S.ans[id].ok;}).length;
+  $("qcard").innerHTML='<div class="empty"><p><b>End of this view.</b> You have answered '+done+' of '+ids.length+' questions here, '+right+' correct.</p>'+
+    '<div class="toolnav"><button class="btn" type="button" id="again">Start this view over</button>'+(count(isMissed)?'<button class="btn pri" type="button" id="goMissed">Practice missed ('+count(isMissed)+')</button>':'')+'</div></div>';
+  $("again").onclick=function(){ buildOrder(true); renderQuestion(); scrollToCard(); };
+  if($("goMissed")) $("goMissed").onclick=function(){ FILTER="missed"; buildOrder(true); renderChips(); renderQuestion(); scrollToCard(); };
+  $("prevBtn").disabled=false; $("nextBtn").disabled=true; $("nextBtn").textContent="Next →";
+}
+
+function scrollToCard(){
+  var c=$("qcard"), sp=$("spacer");
+  sp.style.height="0px";
+  var top=c.getBoundingClientRect().top+window.pageYOffset-12;
+  var need=top+window.innerHeight-document.documentElement.scrollHeight;
+  if(need>0) sp.style.height=Math.ceil(need)+"px";
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try{ window.scrollTo({top:top, behavior:reduce?"auto":"smooth"}); }catch(e){ window.scrollTo(0,top); }
+}
+$("nextBtn").onclick=function(){ if(POS<ORDER.length){ POS++; CUR=null; renderQuestion(); scrollToCard(); } };
+$("prevBtn").onclick=function(){ if(POS>0){ POS=Math.min(POS-1,ORDER.length-1); CUR=null; renderQuestion(); scrollToCard(); } };
+
+/* ---------- Tools ---------- */
+var TOOL="flash", DECK="terms", DRILL=DRILLS[0].id, FL={i:0, flip:false, cards:[]}, AUT={sec:"all", i:0, show:false, cards:[]}, SRT={i:0, cards:[], picked:null, right:0, done:0};
+function autopsyCards(){
+  var out=[];
+  ALL.forEach(function(q){
+    if(AUT.sec!=="all" && q.sec.id!==AUT.sec) return;
+    q.parts.forEach(function(p){
+      if(!p.opts) return;
+      var right=p.opts.filter(function(o){return o[1];})[0];
+      p.opts.forEach(function(o){ if(!o[1]) out.push({q:q, p:p, o:o, right:right}); });
+    });
+  });
+  return shuffle(out);
+}
+function renderTools(){
+  var tt=$("toolTabs");
+  tt.innerHTML=[["flash","Flashcards"],["autopsy","Distractor Autopsy"],["sort","Sorting Drills"]].map(function(t){
+    return '<button class="chip" type="button" data-t="'+t[0]+'" aria-pressed="'+(TOOL===t[0])+'">'+t[1]+'</button>'; }).join("");
+  tt.querySelectorAll(".chip").forEach(function(b){ b.onclick=function(){ TOOL=b.getAttribute("data-t"); openTool(); }; });
+  openTool();
+}
+function openTool(){
+  $("toolTabs").querySelectorAll(".chip").forEach(function(b){ b.setAttribute("aria-pressed",String(b.getAttribute("data-t")===TOOL)); });
+  if(TOOL==="flash"){ FL.cards=shuffle(DECKS.filter(function(d){return d.id===DECK;})[0].cards); FL.i=0; FL.flip=false; drawFlash(); }
+  if(TOOL==="autopsy"){ AUT.cards=autopsyCards(); AUT.i=0; AUT.show=false; drawAutopsy(); }
+  if(TOOL==="sort"){ SRT.cards=shuffle(curDrill().cards); SRT.i=0; SRT.picked=null; SRT.right=0; SRT.done=0; drawSort(); }
+}
+function drawFlash(){
+  var d=DECKS.map(function(x){ return '<button class="chip" type="button" data-d="'+x.id+'" aria-pressed="'+(DECK===x.id)+'">'+x.name+' ('+x.cards.length+')</button>'; }).join("");
+  var c=FL.cards[FL.i];
+  $("toolBody").innerHTML='<div class="chips" id="deckChips">'+d+'</div>'+
+    '<p class="note">These decks shuffle each time you open them. They cover the whole semester.</p>'+
+    '<button class="flash" type="button" id="flashCard" aria-live="polite">'+(FL.flip?'<span><span class="back">'+c[1]+'</span><span class="hint">Tap to see the term again</span></span>':'<span><span class="front">'+c[0]+'</span><span class="hint">Tap to flip</span></span>')+'</button>'+
+    '<div class="toolnav"><button class="btn" type="button" id="fPrev">← Back</button><span class="count">'+(FL.i+1)+' of '+FL.cards.length+'</span><button class="btn" type="button" id="fNext">Next →</button><button class="btn" type="button" id="fShuf">Shuffle</button></div>';
+  $("deckChips").querySelectorAll(".chip").forEach(function(b){ b.onclick=function(){ DECK=b.getAttribute("data-d"); openTool(); }; });
+  $("flashCard").onclick=function(){ FL.flip=!FL.flip; drawFlash(); };
+  $("fPrev").disabled=FL.i===0;
+  $("fPrev").onclick=function(){ FL.i--; FL.flip=false; drawFlash(); };
+  $("fNext").disabled=FL.i===FL.cards.length-1;
+  $("fNext").onclick=function(){ FL.i++; FL.flip=false; drawFlash(); };
+  $("fShuf").onclick=function(){ openTool(); };
+}
+function drawAutopsy(){
+  var chips='<button class="chip" type="button" data-s="all" aria-pressed="'+(AUT.sec==="all")+'">All sections</button>'+BANK.map(function(s){
+    return '<button class="chip" type="button" data-s="'+s.id+'" aria-pressed="'+(AUT.sec===s.id)+'">'+s.name+'</button>'; }).join("");
+  var body;
+  if(!AUT.cards.length){ body='<div class="card empty"><p>This section has no multiple-choice answers to pick apart. Try another section.</p></div>'; }
+  else {
+    var c=AUT.cards[AUT.i];
+    body='<div class="card autopsy"><div class="meta">'+c.q.sec.name+' · '+c.q.topic+'</div>'+
+      '<p class="stem">'+c.q.stem+(c.p.ask?'<br>'+c.p.ask:'')+'</p>'+qFig(c.q)+
+      '<div><div class="small">A student chose this wrong answer:</div><div class="wrongopt">'+optHTML(c.o[0])+'</div></div>'+
+      '<p class="ask"><b>Say why it fails, then check yourself.</b></p>'+
+      (AUT.show?'<div class="why" style="padding-left:0"><b>Why it fails:</b> '+c.o[2]+'</div><div class="rchoice c"><b>The correct answer:</b> '+optHTML(c.right[0])+'</div>':'<button class="check" type="button" id="aShow">Check myself</button>')+
+      '</div>'+
+      '<div class="toolnav"><button class="btn" type="button" id="aPrev">← Back</button><span class="count">'+(AUT.i+1)+' of '+AUT.cards.length+'</span><button class="btn" type="button" id="aNext">Next →</button></div>';
+  }
+  $("toolBody").innerHTML='<div class="chips" id="autChips">'+chips+'</div><p class="note">Every card is a wrong answer from the practice test. The section chips filter this deck only; Flashcards and Sorting Drills always cover the whole semester.</p>'+body;
+  $("autChips").querySelectorAll(".chip").forEach(function(b){ b.onclick=function(){ AUT.sec=b.getAttribute("data-s"); openTool(); }; });
+  if(!AUT.cards.length) return;
+  if($("aShow")) $("aShow").onclick=function(){ AUT.show=true; drawAutopsy(); };
+  $("aPrev").disabled=AUT.i===0; $("aPrev").onclick=function(){ AUT.i--; AUT.show=false; drawAutopsy(); };
+  $("aNext").disabled=AUT.i===AUT.cards.length-1; $("aNext").onclick=function(){ AUT.i++; AUT.show=false; drawAutopsy(); };
+}
+function curDrill(){ return DRILLS.filter(function(d){return d.id===DRILL;})[0]; }
+function drillChips(){ return '<div class="chips" id="drillChips">'+DRILLS.map(function(d){ return '<button class="chip" type="button" data-dr="'+d.id+'" aria-pressed="'+(DRILL===d.id)+'">'+d.name+'</button>'; }).join('')+'</div>'; }
+function wireDrillChips(){ $("drillChips").querySelectorAll(".chip").forEach(function(b){ b.onclick=function(){ DRILL=b.getAttribute("data-dr"); openTool(); }; }); }
+function drawSort(){
+  var D=curDrill(), LAWS=D.labels;
+  if(SRT.i>=SRT.cards.length){
+    $("toolBody").innerHTML=drillChips()+'<div class="card empty"><p><b>Done!</b> You matched '+SRT.right+' of '+SRT.done+' clues.</p><button class="btn pri" type="button" id="sAgain">Shuffle and go again</button></div>';
+    wireDrillChips(); $("sAgain").onclick=function(){ openTool(); }; return;
+  }
+  var c=SRT.cards[SRT.i], h=drillChips()+'<p class="note">'+D.note+' The clues shuffle each time you open a drill.</p><div class="card"><div class="meta">'+D.name+' · Clue '+(SRT.i+1)+' of '+SRT.cards.length+' · '+SRT.right+' right so far</div><p class="stem">'+c[0]+'</p><div class="lawbtns'+(LAWS.length===4?' four':'')+'">';
+  LAWS.forEach(function(L,li){
+    var cls=SRT.picked==null?'':(li===c[1]?' correct':(li===SRT.picked?' wrong':''));
+    h+= SRT.picked==null ? '<button class="opt" type="button" data-l="'+li+'"><span class="orow"><span class="otext"><b>'+L+'</b></span></span></button>'
+                         : '<div class="opt done'+cls+'"><span class="orow"><span class="otext"><b>'+L+'</b></span></span></div>';
+  });
+  h+='</div>';
+  if(SRT.picked!=null) h+='<div class="banner '+(SRT.picked===c[1]?'ok':'bad')+'">'+(SRT.picked===c[1]?'✓ Correct.':'✗ Not quite. The answer is '+LAWS[c[1]]+'.')+'</div><div class="why" style="padding-left:0">'+c[2]+'</div><button class="check" type="button" id="sNext">Next clue →</button>';
+  h+='</div>';
+  $("toolBody").innerHTML=h; wireDrillChips();
+  $("toolBody").querySelectorAll("[data-l]").forEach(function(b){ b.onclick=function(){ SRT.picked=+b.getAttribute("data-l"); SRT.done++; if(SRT.picked===c[1]) SRT.right++; drawSort(); }; });
+  if($("sNext")) $("sNext").onclick=function(){ SRT.i++; SRT.picked=null; drawSort(); };
+}
+
+/* ---------- Review ---------- */
+var RF="missed";
+function renderReview(){
+  var groups={
+    missed:{name:"Missed", fn:isMissed, empty:"Questions you get wrong will appear here, with your answer, the correct answer, and why."},
+    flagged:{name:"Flagged", fn:function(q){return !!S.flags[q.id];}, empty:"Questions you flag on the practice test will appear here so you can come back to them."},
+    all:{name:"All answered", fn:function(q){return !!S.ans[q.id];}, empty:"Every question you answer will appear here."},
+    correct:{name:"Correct", fn:isCorrect, empty:"Questions you get right will appear here."}
+  };
+  $("reviewChips").innerHTML=Object.keys(groups).map(function(k){
+    return '<button class="chip" type="button" data-r="'+k+'" aria-pressed="'+(RF===k)+'">'+groups[k].name+' ('+count(groups[k].fn)+')</button>'; }).join("");
+  $("reviewChips").querySelectorAll(".chip").forEach(function(b){ b.onclick=function(){ RF=b.getAttribute("data-r"); renderReview(); }; });
+  var list=ALL.filter(groups[RF].fn), out="";
+  if(!list.length){
+    $("reviewList").innerHTML='<div class="card empty"><p>'+groups[RF].empty+'</p><button class="btn pri" type="button" id="goPractice">Go to the practice test</button></div>';
+    $("goPractice").onclick=function(){ showTab("practice"); }; return;
+  }
+  list.forEach(function(q){
+    var a=S.ans[q.id];
+    out+='<article class="card ritem"><div class="qtop"><div class="meta">'+q.sec.name+' · '+q.topic+'</div>'+
+      (a?'<span class="pill '+(a.ok?'ok':'bad')+'">'+(a.ok?'Correct':'Missed')+'</span>':'<span class="pill fl">Not answered yet</span>')+(S.flags[q.id]?' <span class="pill fl">Flagged</span>':'')+'</div>'+
+      '<p class="stem">'+q.stem+'</p>'+qFig(q);
+    q.parts.forEach(function(p,pi){
+      var r=a&&a.parts[pi];
+      out+='<div class="rpart">'+(q.multi?'<div class="plab">Step '+"abcdefg"[pi]+'</div>':'')+(p.ask?'<div>'+p.ask+'</div>':'');
+      if(!r){ out+='<div class="small">Not answered yet.</div></div>'; return; }
+      if(p.opts){
+        var right=p.opts.filter(function(o){return o[1];})[0], mine=p.opts[r.v];
+        out+='<div class="rchoice '+(r.ok?'c':'w')+'"><b>You chose:</b> '+optHTML(mine[0])+'<div class="why" style="padding-left:0">'+mine[2]+'</div></div>';
+        if(!r.ok) out+='<div class="rchoice c"><b>Correct answer:</b> '+optHTML(right[0])+'<div class="why" style="padding-left:0">'+right[2]+'</div></div>';
+      } else {
+        out+='<div class="rchoice '+(r.ok?'c':'w')+'"><b>You typed:</b> '+esc(r.raw!=null?r.raw:fmtNum(r.v))+(p.num.unit?' '+p.num.unit:'')+'</div>';
+        if(!r.ok) out+='<div class="rchoice c"><b>Correct answer:</b> '+p.num.show+'</div>';
+        if(!r.ok && r.trap!=null && p.traps && p.traps[r.trap]) out+='<div class="trap">'+p.traps[r.trap][2]+'</div>';
+      }
+      if(p.work) out+='<div class="work"><h4>The work</h4><ol>'+p.work.map(function(w){return '<li>'+w+'</li>';}).join("")+'</ol></div>';
+      out+='</div>';
+    });
+    if(q.watch) out+='<div class="watch"><h4>Watch for</h4>'+q.watch+'</div>';
+    out+=reviewLine(q)+'</article>';
+  });
+  $("reviewList").innerHTML=out;
+}
+
+/* ---------- Start ---------- */
+function renderAll(){ renderStats(); renderChips(); renderQuestion(); if(TAB==="review") renderReview(); }
+buildOrder(true);
+renderAll();
+})();
+</script>
+</body>
+</html>
